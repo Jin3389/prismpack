@@ -1,0 +1,76 @@
+PrismPack 2.0 v8.4 — Third-Party 3D Asset Attribution
+
+Hextech Chest (assets/models/riftbound_hextech_core.glb)
+Author: TimothyWasTaken
+License: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Source: https://sketchfab.com/3d-models/hextechchest-sketchfab-dc2e4f16a75540a6bc80286d37ba30c6
+
+PrismPack — Arcade music
+
+骰境远征  /  The Descent
+"The Descent" Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200094&Search=Search
+
+夜渡二十一  /  Covert Affair
+"Covert Affair" Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100795&Search=Search
+
+星轨弹珠  /  Industrious Ferret
+"Industrious Ferret" Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700067&Search=Search
+
+黑猫印局  /  Mining by Moonlight
+"Mining by Moonlight" Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200089&Search=Search
+
+All four tracks are licensed under Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+PrismPack edits on all four recordings include trimming, mono downmix,
+low-cut filtering, loudness normalization, edge fades and MP3 encoding.
+The license above applies to the tracks only.
+
+Black Cat Press / 黑猫印局 · Letterpress counter
+Bevan Regular, Copyright 2016 The Bevan Project Authors
+https://github.com/googlefonts/BevanFont
+Digit subset in press/Bevan.woff, SIL Open Font License 1.1
+See press/Bevan-OFL.txt and press/Noto-OFL.txt in the main game.
+
+Impressions.wav uses edits of the following CC0 recordings.
+Kenney, 54 Casino sound effects (cards, dice, chips)
+https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+BMacZero, Mechanical Sounds
+https://opengameart.org/content/mechanical-sounds
+https://creativecommons.org/publicdomain/zero/1.0/
+Edits include cuts, speed changes, filtering and layered resonator design.
+
+Star Machine / 星轨弹珠 · Chimes.wav
+Bell, pressure wave, eclipse latch and launch. Sound design and original
+resonances in scripts/orbit-sound.py. Mechanical layers are edited from
+BMacZero, Mechanical Sounds (CC0), trimmed, filtered and retuned.
+https://opengameart.org/content/mechanical-sounds
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The Last Ferry / 夜渡二十一 · Porcelain.wav
+Cards, ceramic chips, tray and latch. Original mix and resonances in
+scripts/ferry-sound.py. Trimmed, filtered and layered CC0 recordings from
+Kenney, 54 Casino sound effects (cards, dice, chips)
+https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+BMacZero, Mechanical Sounds
+https://opengameart.org/content/mechanical-sounds
+https://creativecommons.org/publicdomain/zero/1.0/
+Star Machine return mechanism uses the same Mechanical Sounds sources.
+
+
+Black Cat Press • Overprint
+press/Poster.woff — subset of Noto Sans CJK SC Bold, SIL OFL 1.1 (press/Noto-OFL.txt).
+press/Overprint.wav — original percussion arrangement in scripts/overprint.py, using the CC0 samples credited above.
+
+Night Crossing / 夜渡二十一 • 35 mm opening
+The opening uses an excerpt of Covert Affair, Kevin MacLeod (incompetech.com),
+under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Excerpt, timing, gain and mix adapted for the film. Includes edits of the
+above CC0 card, chip and mechanical recordings and original filtered sea
+and motor ambience. See scripts/noir/optical.py for the mix.
+press/Pressroom.wav and press/Ticket.wav — original print-shop foley and percussion arrangements, synthesized and edited from the CC0 recordings above in scripts/pressroom.py.
+
+Rouge salon · Noto Serif CJK SC Bold subset. Copyright 2014-2021 Adobe. SIL Open Font License 1.1.

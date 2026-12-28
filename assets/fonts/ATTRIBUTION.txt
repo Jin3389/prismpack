@@ -1,0 +1,13 @@
+Offline Display Font Subsets (Basic Latin, Numerals & Core Punctuation)
+Subset range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026
+All fonts below are licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL):
+
+- plus-jakarta-bold.woff2 — Plus Jakarta Sans Bold (Copyright 2020 The Plus Jakarta Sans Project Authors)
+- quicksand-bold.woff2 — Quicksand Bold (Copyright 2019 The Quicksand Project Authors)
+- cormorant-bold.woff2 — Cormorant Garamond Bold (Copyright 2015 The Cormorant Project Authors)
+- cormorant-italic.woff2 — Cormorant Garamond Italic (Copyright 2015 The Cormorant Project Authors)
+- cinzel-bold.woff2 — Cinzel Bold (Copyright 2020 The Cinzel Project Authors)
+- space-grotesk-bold.woff2 — Space Grotesk Bold (Copyright 2020 The Space Grotesk Project Authors)
+- roboto-mono-bold.woff2 — Roboto Mono Bold (Copyright 2015 The Roboto Mono Project Authors)
+- eb-garamond-bold.woff2 — EB Garamond Bold (Copyright 2017 The EB Garamond Project Authors)
+- im-fell-italic.woff2 — IM FELL English Italic (Copyright 2007 Igino Marini)

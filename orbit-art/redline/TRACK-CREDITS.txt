@@ -1,0 +1,40 @@
+REDLINE / TRACKSIDE
+
+The following field recordings and crowd sessions were released on
+Freesound under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Flyby.mp3
+JosVtpMin.aif by Heigh-hoo, Suzuka back straight, 2003.
+https://freesound.org/people/Heigh-hoo/sounds/14828/
+Trimmed, filtered and faded for spatial playback.
+
+Crew.mp3
+CRWDCheer_Short Affirmative Cheer_ShaneVincent_GSC24_XY-AKG214-96k.wav
+by ShangusBurger, GameSoundCon 2024 Walla Recording Session.
+https://freesound.org/people/ShangusBurger/sounds/763830/
+Layered with Crowd Cheer 4 by Krizin, listed below.
+
+Grandstand.mp3
+Crowd Cheer by FoolBoyMedia.
+https://freesound.org/people/FoolBoyMedia/sounds/397434/
+Layered with Crowd Cheer 4 by Krizin, listed below.
+
+Crew.mp3 and Grandstand.mp3
+Crowd Cheer 4 by Krizin.
+https://freesound.org/people/Krizin/sounds/651640/
+The two crowd mixes use edited, filtered, levelled and faded excerpts
+of the original recordings. All edited clips use the Freesound HQ MP3
+renditions and are distributed under CC0 1.0.
+
+The trackside recordings are independent of the original music files
+Stroke.mp3 and Boost.mp3. All other engine sounds, starter signals and
+gear changes are synthesized by the game's Web Audio implementation.
+
+FLYING LAP / 飞驰一圈
+Original music composed for Redline. Two synchronized stems, F minor,
+128 BPM. Instruments rendered with S. Christian Collins' GeneralUser GS
+via TinySoundFont. Only rendered music is included, no SoundFont files.
+https://github.com/mrbumpy409/GeneralUser-GS
+https://github.com/mrbumpy409/GeneralUser-GS/blob/main/documentation/LICENSE.txt

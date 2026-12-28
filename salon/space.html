@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06171c"><title>归潮号　·　座次与动线</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:port;src:url(Ship.woff)}@font-face{font-family:cut;src:url(cormorant-bold.woff2)}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#051317;color:#fce5b7;font:17px port,serif;text-align:center}
+main{height:100svh;padding:calc(19px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;max-width:690px;margin:auto;background:radial-gradient(ellipse at 45% 45%,#12353c,#06171c 65%,#041014)}
+header{font:15px cut,serif;color:#dfa75b;letter-spacing:.24em;text-transform:uppercase}
+h1{font:24px port,serif;margin:8px 0 0;letter-spacing:.2em}
+canvas{flex:1;min-height:150px;display:block;width:100%;touch-action:none}
+p{margin:0;font-size:14px;line-height:1.6;letter-spacing:.06em}
+article{width:86%;border-top:1px solid #bc9659aa;padding-top:12px}
+nav{display:flex;justify-content:space-between;margin:8px 0 13px}
+button,a{font:16px port,serif;cursor:pointer;touch-action:manipulation;background:transparent;border:1px solid #b68543;color:#ffde9f;padding:9px 0;width:31%;text-decoration:none}
+button[aria-pressed=true]{background:#f5ce89;color:#45251a}
+a{display:block;margin:12px auto 0;min-width:180px;background:#792017;border:3px double #d39042}
+input{width:100%;margin:0;accent-color:#ffd896;height:31px}
+small{font:13px port,serif;color:#c99d62}
+@media(max-height:678px){h1{font-size:21px}nav{margin:5px 0}header{display:none}a{margin-top:6px}article{padding-top:6px}}
+</style>
+<script src="plan.js?v=wake56g" defer></script></head><body><main>
+<header>M.S. ÉQUINOXE　/　Nº 03</header>
+<h1>归潮号 · 三维座次</h1>
+<canvas aria-label="拖动旋转视角"></canvas>
+<article><p>虚线框内是手机画面中的桌面</p>
+<small>拖动转动视角　◆　滑杆分解手势</small>
+<nav><button>荷官翻牌</button><button>红绡推筹</button><button>荷官收牌</button></nav>
+<input type="range" min="0" max="1000" value="320" aria-label="动作进度">
+<a href="./index.html">入座红绡这桌</a></article></main></body></html>

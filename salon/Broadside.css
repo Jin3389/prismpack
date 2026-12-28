@@ -1,0 +1,75 @@
+/* One native 852-unit page. Cropping changes with available portrait
+   height, never the aspect ratio of the art, cards or lettering. */
+#deck.onFilm85 #booth{visibility:hidden}
+#deck.onFilm85 #view,#deck.onFilm85 #arms{filter:none}
+#deck.onFilm85 nav,#deck.onFilm85 .passbook{pointer-events:none}
+.page85{position:absolute;overflow:hidden;top:var(--trim);left:0;right:0;bottom:0;z-index:65;pointer-events:auto;
+ contain:layout paint;isolation:isolate;background:#09080a;color:#fff0d3;font:700 36px/1.05 Port,serif}
+.page85 .exposure85,.page85 .waterline85,.page85 .seam85,.page85 .film85{position:absolute;inset:0;overflow:hidden}
+.page85 .exposure85{background:#08100f}
+.page85 .waterline85{background:linear-gradient(#580905 0% 29%,#030e0c 63%)}
+.page85 .bow85{position:absolute;left:0;right:0;top:19.8%;height:852px;transform-origin:55% 48%}
+.page85 img{display:block;pointer-events:none}
+.page85 .bow85 img{width:100%;height:auto}
+.page85 .bow85:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#030e0c 0%,transparent 13%),linear-gradient(90deg,#0f080933 0%,transparent 39%)}
+.page85 .lights85{position:absolute;background:linear-gradient(108deg,#37100c75,transparent 50%);inset:0}
+.page85 .speed85{position:absolute;inset:20% 0 17%;background:#ffe9c3;opacity:0;clip-path:polygon(0 29%,29% 38%,0 32%,0 40%,43% 44%,0 42%,0 64%,42% 49%,0 68%,0 72%,27% 60%,0 76%,0 100%,33% 70%,0 94%,0 100%,100% 100%,100% 90%,64% 68%,100% 88%,100% 73%,73% 66%,100% 77%,100% 56%,65% 54%,100% 59%,100% 39%,53% 48%,100% 35%,100% 20%,75% 31%,100% 18%,100% 0,59% 37%,100% 5%,100% 0,0 0)}
+.page85 .seam85{inset:50% -14% auto;height:17px;transform:rotate(-21deg);background:#0b0909;border-block:3px solid #fff0ca}
+.page85 .seam85 i{display:block;margin-top:1px;height:5px;background:linear-gradient(90deg,#dc4323 4%,#d3341f 36%,transparent 37% 53%,#c52c19 54%)}
+.page85 .maskTop85,.page85 .maskLow85{position:absolute;left:0;right:0;background:#ffe7be}
+.page85 .maskTop85{top:0;height:27%;clip-path:polygon(0 0,100% 0,100% 73%,0 100%)}
+.page85 .eyes85,.page85 .hand85{position:absolute;inset:0;overflow:hidden;background:#080807}
+.page85 .eyes85{bottom:7px;clip-path:polygon(0 0,100% 0,100% 73%,0 100%)}
+.page85 .eyes85 i{display:block;position:absolute;font-style:normal}
+.page85 .plate85{position:absolute;inset:46% auto auto 50%;height:auto;width:calc((1846px - var(--trim)) * .9);aspect-ratio:1122/341;overflow:hidden}
+.page85 .plate85 img{position:absolute;inset:0;width:100%;height:100%}
+.toss84{width:10%;height:33%}
+.page85 .eyes85:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07040799,transparent 14% 86%,#07040799),#090809;clip-path:polygon(0 0,100% 0,0 17%)}
+.page85 .maskLow85{bottom:0;height:24.3%;clip-path:polygon(0 36%,100% 0,100% 100%,0 100%)}
+.page85 .hand85{top:7px;clip-path:polygon(0 36%,100% 0,100% 100%,0 100%)}
+.page85 .hand85 img{position:absolute;width:134%;height:auto;left:-11%;bottom:2.4%;transform-origin:34% 70%}
+.page85 .film85{background:linear-gradient(90deg,#0a0707 0 18px,transparent 18px calc(100% - 18px),#0a0707 calc(100% - 18px))}
+.page85 .film85:before,.page85 .film85:after{content:"";position:absolute;top:0;bottom:0;width:10px;background:repeating-linear-gradient(180deg,#fae2b2 0 14px,transparent 14px 29px);opacity:.63}
+.page85 .film85:before{left:4px}
+.page85 .film85:after{right:4px}
+.page85 .count85{--shadow:#090809;position:absolute;display:flex;width:338px;align-items:center;flex-direction:column;gap:16px;
+ translate:-50% -50%;rotate:-6deg;text-align:center}
+.page85 .far85{left:23.1%;top:36.7%}
+.page85 .near85{left:76.9%;top:63.3%}
+.page85 .total85{position:relative;width:calc(266px - 51px * var(--tight));aspect-ratio:158/131}
+.page85 .total85 strong,.page85 .total85 svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.page85 .spoken{display:none}
+.page85 .credit85{line-height:48px;display:flex;gap:13px;align-items:center;white-space:nowrap;text-shadow:2px 3px #080809,-2px -1px #080809}
+.page85 .credit85 i{background:currentColor;width:29px;height:2px}
+.page85 .credit85 b{letter-spacing:2px}
+.page85 .credit85 em{font-style:normal;font-size:30px;color:#ffdc9e}
+.page85 .trail85{display:flex;justify-content:center;gap:6px;width:259px;height:50px;translate:-32px 0}
+.page85 .near85 .trail85{translate:32px 0}
+.page85 .trail85 span{display:flex;align-items:center;gap:1px;justify-content:center;font:700 min(35px,calc(148px / var(--count)))/1 Cut,serif;
+ background:#ffeacc;color:#100e0d;padding:0 2px;min-width:min(56px,calc(234px / var(--count)));box-shadow:0 0 0 2px #100e0d}
+.page85 .trail85 span.ten85{font-size:min(32px,calc(128px / var(--count)))}
+.page85 .trail85 :is(.heart,.diamond){color:#af2716}
+.page85 .throw85{position:absolute;width:calc(218px - 22px * var(--tight));aspect-ratio:1/1.42;top:50%;left:50%;translate:-50% -50%;rotate:11deg}
+.page85 .turn85{position:absolute;inset:0}
+.page85 .turn85 .card{background:#fff0d0;box-shadow:0 0 0 4px #110b0c,0 0 0 8px #fff0d0,13px 15px #06070b}
+.page85 .turn85 .card.reverse{background:#071625}
+.page85 .rip85,.page85 .ink85{position:absolute;left:-15%;width:130%;top:50%;translate:0 -50%;rotate:-16deg}
+.page85 .rip85{height:346px;opacity:0;background:#ffedc4;clip-path:polygon(0 17%,76% 26%,0 0,100% 22%,65% 27%,100% 29%,100% 83%,17% 83%,92% 100%,0 87%,28% 76%,0 73%)}
+.page85 .ruling85{background:#0a0809;color:#ffefcb;display:flex;align-items:center;justify-content:center;gap:30px;height:calc(173px - 27px * var(--tight));border-block:6px solid #ffedc5;box-shadow:0 8px #0a0606,0 -7px #0a0606,0 -10px #ffe7bb}
+.page85 .ruling85 b{display:block;text-align:center;padding:2px 17px 9px 21px;letter-spacing:3px;font-size:91px;transform:skew(-5deg);color:#fff1ce;background:#a82314;line-height:1.12;box-shadow:5px 6px #60130a}
+.page85 .ruling85.me b{color:#120e0c;background:#ffdb86;box-shadow:5px 6px #9f4c16}
+.page85 .ruling85.tie b{color:#17141a;background:#faead0;box-shadow:5px 6px #756a58}
+.page85 .ruling85 span{font:700 52px/1.2 Port,serif;letter-spacing:2px}
+.page85 .ruling85.long85 span{font-size:39px}
+.page85 .arc85{width:100%;height:auto;position:absolute;left:0;bottom:0;line-height:48px;font-size:29px;
+ text-shadow:0 2px 3px #060605;letter-spacing:3px;text-align:center;background:#060709cf}
+#leaf .printActions{display:flex;justify-content:center;gap:1.3em}
+#leaf .printActions .line{width:auto}
+#leaf:has(.printActions) .row{padding-block:.31em}
+#leaf:has(.printActions) footer{padding-top:.42em}
+#leaf:has(.printActions) p{text-align:center;font-size:.89em}
+@media(max-height:660px){
+ #leaf:has(.printActions){line-height:1.5;padding-block:5%}
+ #leaf:has(.printActions) .row{padding-block:.24em}
+}
+@media(prefers-reduced-motion:reduce){.page85{display:none}#leaf button[data-do=still85]{display:none}}

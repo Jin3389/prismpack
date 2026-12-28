@@ -1,0 +1,69 @@
+/* A gate cut into a 35 mm print. The image, perforations, serial numbers
+   and optical edge share the same travel and the same registration. */
+#crossing{position:absolute;inset:0;z-index:40;isolation:isolate;overflow:hidden;touch-action:none;container-type:size;background:#110e0b;color:#f2d59c;text-align:center}
+#crossing button{color:inherit;touch-action:none;cursor:pointer;padding:0;border:0;display:flex;justify-content:center;align-items:center;font-family:Port,"Songti SC",serif}
+#crossing button:focus-visible{outline:2px solid #f8dc99;outline-offset:-3px}
+#crossing [hidden]{display:none}
+#crossing .feed{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;display:block;background:#080709}
+#crossing .feed img{width:85.7%;object-fit:contain;pointer-events:none}
+#crossing .leader72,#crossing .shuttle72{position:absolute;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#100c0a}
+#crossing.loaded78 .leader72,#crossing.loaded78 .shuttle72{opacity:0;background:none}
+#crossing.loaded78:has(button:focus-visible) button:focus-visible{background:#130d0afa;color:#ffeacd}
+#crossing.loaded78 .leader72:has(:focus-visible),#crossing.loaded78 .shuttle72:has(:focus-visible){opacity:1;background:#100c0a}
+.leader72{top:0;height:23cqw;pointer-events:none}
+.leader72 button{min-height:44px;min-width:44px;pointer-events:auto;font-size:14px}
+#crossing .return,#crossing .sound{position:absolute;width:16%;height:75%}
+#crossing .return{left:4%}
+#crossing .sound{right:4%}
+#crossing .leader72 .length{position:absolute;left:30%;width:40%;height:73%;bottom:0}
+.shuttle72{bottom:0;height:28cqw;font-size:clamp(13px,4cqw,19px);line-height:1.35}
+.shuttle72 .tariff,.shuttle72 .mode,.shuttle72 .startFilm{width:28%;height:100%;display:flex;flex-direction:column;justify-content:center}
+.shuttle72 .startFilm{width:44%}
+#crossing .aperture72{position:absolute;inset:0;opacity:0;pointer-events:none}
+#deck.dolly72{will-change:transform}
+.aperture72 canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#04070b}
+#crossing .skip{position:absolute;right:4%;bottom:2%;min-height:44px;font:700 14px Port,serif;color:#fff4dddc;letter-spacing:2px;text-shadow:0 1px 6px black,0 0 3px black}
+#crossing.projecting .leader72,#crossing.projecting .shuttle72{transition:opacity .17s;opacity:0;pointer-events:none;visibility:hidden}
+#crossing.projecting .feed{pointer-events:none}
+#crossing.leaving{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ #deck[data-beat=pay] .formula.final b{animation:strike71 .46s ease-out}
+}
+
+#deck .safety{position:absolute;top:calc(439px + var(--rise));left:0;width:852px;pointer-events:none}
+#deck .loose{position:absolute;left:45px;top:1464px;width:120px;pointer-events:none}
+#deck .loose:before,#deck .loose:after{content:'';position:absolute;display:block;left:1px;top:0;width:91px;height:119px;background:url(reels/bank.webp) 100% 100% /600% 600%}
+#deck .loose:after{left:67px;background-position:100% 60%}
+#deck[data-phase=inspect] .strip{overflow:hidden}
+#deck[data-phase=inspect] .rankstrip{transform-origin:0 55%}
+@keyframes strike71{0%{opacity:.18;transform:scale(.88)}40%{transform:scale(1.09);color:#fff7d3}100%{opacity:1;transform:scale(1)}}
+
+#deck .splice72{position:absolute;pointer-events:none;z-index:22;top:calc(var(--rise) - 14px);height:825px;width:100%;left:0;background:linear-gradient(#0c0a08 0% 78%,#100d0c 84%,#170e09 87%,#bf7d40 87.7%,#fde3b88a 88%,#f1955211 90%,transparent);transform:translateY(-100%)}
+#leaf:has(.cast72){background:linear-gradient(115deg,#181717,#0a0908 60%,#24160f);color:#ffe1ae;outline:1px solid #be9059;outline-offset:-7px}
+#leaf:has(.cast72) header,#leaf:has(.cast72) .line,#leaf .cast72 h2{color:#fff0c8;border-color:#a7804d}
+#leaf .cast72 p{font:italic 1.06em Tide,serif;text-align:center;letter-spacing:.03em}
+.cast72 small{color:#ce9b62}
+.castlist{display:grid;grid-template-columns:1fr 1fr;column-gap:9%;margin:1em 0}
+.castlist>div{display:flex;justify-content:space-between;position:relative;align-items:baseline;line-height:1.79}
+.castlist .met:before{content:'◆';position:absolute;font-size:.45em;top:27%;left:-9%;color:#e4a45e}
+.castlist span{font-size:.86em;color:#d3bc99}
+.castlist b{letter-spacing:.12em}
+
+#crossing .loading72{position:absolute;left:0;bottom:3.6%;text-align:center;width:100%;font-size:14px;letter-spacing:.12em;color:#f2d59c;pointer-events:none;opacity:0}
+#crossing.projecting:not(.focused):not(.leaving) .loading72{opacity:1;transition:opacity .2s 1s}
+#crossing .audible72{position:absolute;left:24%;bottom:2%;min-height:44px;font:700 14px Port,serif;color:#fff4dd;letter-spacing:2px;text-shadow:0 1px 6px black}
+
+/* The two projected reels and interactive paper use exactly the same fit. */
+#crossing .letter73{position:absolute;inset:0;width:100%;height:100%;background:#09090d;z-index:2;overflow:hidden;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.letter73 canvas{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#crossing .letter73:after{position:absolute;content:"";left:50%;top:64%;width:16px;height:16px;border:solid #ffeac0;border-width:2px 0 0 2px;opacity:0;transform:translate(-50%,0) rotate(45deg);filter:drop-shadow(0 2px 4px black);pointer-events:none}
+#crossing .letter73.coin73:after{top:32%}
+#crossing .letter73.hint73:after{animation:lift73 2s 1.3s ease-out infinite}
+#crossing .skip,#crossing .audible72{z-index:4;min-width:48px;background:transparent}
+@keyframes lift73{0%,64%,100%{opacity:0}18%{opacity:.89}58%,100%{transform:translate(-50%,-15px) rotate(45deg)}}
+@media(prefers-reduced-motion: reduce){#crossing .letter73.hint73:after{animation:none;opacity:.64}}
+#leaf .after73{display:block;width:100%;height:auto;max-height:17svh;object-fit:cover;margin:.7em auto .5em;outline:1px solid #422509;outline-offset:2px;border:1px solid #f2dcae}
+#crossing .pause76,#crossing .retry76{position:absolute;z-index:4;left:4%;bottom:2%;min-width:48px;min-height:44px;background:transparent;font:500 16px Georgia,serif;color:#fff4ddd9;text-shadow:0 1px 4px #000,0 0 5px #000}
+#crossing .retry76{left:50%;bottom:14%;padding:0 1em;transform:translateX(-50%);background:#0c0906df;box-shadow:inset 0 0 0 1px #fff4dd70;font:15px Port,serif;letter-spacing:.08em}
+#crossing.buffering .loading72{opacity:1;transition:opacity .17s .7s}
+#crossing .pause76.resume76:before{content:'';border-left:13px solid currentColor;border-block:8px solid transparent;filter:drop-shadow(0 1px 3px black)}

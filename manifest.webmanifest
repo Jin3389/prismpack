@@ -1,0 +1,11 @@
+{
+  "name": "PrismPack 2.0 · 典藏开卡馆",
+  "short_name": "PrismPack 2.0",
+  "description": "胡桃木与黄铜微缩典藏开卡馆",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080C17",
+  "theme_color": "#080C17",
+  "icons": []
+}

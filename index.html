@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="google" content="notranslate" />
+    <meta name="theme-color" content="#060E1C" />
+    <link rel="icon" href="./prism/mark.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>PrismPack 2.0 · 典藏开卡馆</title>
+    <style>
+      @font-face {
+        font-family: 'PP Jakarta';
+        src: url('./assets/fonts/plus-jakarta-bold.woff2') format('woff2');
+        font-weight: 600 800;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+      @font-face {
+        font-family: 'PP Quicksand';
+        src: url('./assets/fonts/quicksand-bold.woff2') format('woff2');
+        font-weight: 500 800;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+      @font-face {
+        font-family: 'PP Cormorant';
+        src: url('./assets/fonts/cormorant-bold.woff2') format('woff2');
+        font-weight: 500 800;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+      @font-face {
+        font-family: 'PP Cormorant';
+        src: url('./assets/fonts/cormorant-italic.woff2') format('woff2');
+        font-weight: 400 700;
+        font-style: italic;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+      @font-face {
+        font-family: 'PP Cinzel';
+        src: url('./assets/fonts/cinzel-bold.woff2') format('woff2');
+        font-weight: 500 800;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+      @font-face {
+        font-family: 'PP Space';
+        src: url('./assets/fonts/space-grotesk-bold.woff2') format('woff2');
+        font-weight: 500 800;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+      @font-face {
+        font-family: 'PP Mono';
+        src: url('./assets/fonts/roboto-mono-bold.woff2') format('woff2');
+        font-weight: 500 700;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+      @font-face {
+        font-family: 'PP Garamond';
+        src: url('./assets/fonts/eb-garamond-bold.woff2') format('woff2');
+        font-weight: 500 800;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+      @font-face {
+        font-family: 'PP Fell';
+        src: url('./assets/fonts/im-fell-italic.woff2') format('woff2');
+        font-weight: 400 700;
+        font-style: italic;
+        font-display: swap;
+        unicode-range: U+0020-007E, U+00A0, U+00B7, U+00C9, U+00E9, U+00D7, U+2013-2015, U+2018-201D, U+2022, U+2026;
+      }
+
+      html,body{margin:0;background:#050910}
+      #startup-curtain{position:fixed;inset:0;z-index:2147483645;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 43% 42%,#142633,#08121d 36%,#050910 73%);color:#ffe7b4;font-family:"Songti SC","Noto Serif CJK SC",serif;transition:opacity .44s}
+      #startup-curtain.is-ready{opacity:0;pointer-events:none}
+      #startup-curtain .glass{width:min(100vw,57dvh,600px);height:auto;overflow:visible;display:block}
+      #startup-curtain .focus{position:relative;width:100%;display:grid;place-items:center;margin-top:-8dvh}
+      #startup-curtain .wordmark{color:#faeac8;line-height:1.35;font:600 min(8.2vw,4.6dvh,43px)/1.35 'PP Cinzel',Georgia,serif;letter-spacing:.14em;text-indent:.14em;margin-top:-.08em}
+      #startup-curtain .plate-name{display:flex;align-items:center;gap:1em;letter-spacing:.38em;font-size:clamp(14px,min(4vw,2.25dvh),21px);margin:1.1em 0 0;color:#dfbc82}
+      #startup-curtain .plate-name:before,#startup-curtain .plate-name:after{content:"";width:2.8em;height:1px;background:linear-gradient(90deg,transparent,#b78f51)}
+      #startup-curtain .plate-name:after{transform:scaleX(-1);margin-left:-.38em}
+      #startup-curtain .meter{position:absolute;bottom:calc(8dvh + env(safe-area-inset-bottom));width:min(51vw,30dvh,285px);display:grid;gap:14px;text-align:center;font-size:13px;letter-spacing:.15em}
+      #startup-curtain .track{height:1px;position:relative;background:#efd69938}
+      #startup-curtain-fill{height:1px;background:linear-gradient(90deg,#62959e,#cde8dc,#fff3c3);transform-origin:0 50%;transform:scaleX(.09);transition:transform .3s}
+      #startup-curtain-fill:after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:#fff5cf;box-shadow:0 0 9px #ffd576}
+      #startup-curtain button{color:#ffecbf;background:#152331;border:1px solid #bb9968;min-height:44px;font:inherit;letter-spacing:.14em}
+      #startup-curtain .delay{display:none}
+      #startup-curtain.waiting .delay{display:block}
+      #startup-curtain .sweep{transform-origin:200px 207px;animation:sweep87 62s linear infinite}
+      #startup-curtain .spark{transform-box:fill-box;transform-origin:center;animation:spark87 2.8s ease-in-out infinite alternate}
+      #startup-curtain .line{stroke-dasharray:500;animation:light87 .65s ease-out both}
+      #startup-curtain .glint{animation:prism87 3.4s ease-in-out infinite}
+      #startup-curtain.is-ready .focus{transform:scale(1.075);transition:transform .52s}
+      @keyframes sweep87{to{transform:rotate(360deg)}}
+      @keyframes spark87{from{opacity:.4;transform:scale(.69)}to{opacity:1;transform:scale(1.14)}}
+      @keyframes light87{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}
+      @keyframes prism87{0%,100%{opacity:.18}50%{opacity:.87}}
+      @media(prefers-reduced-motion:reduce){#startup-curtain *,#startup-curtain{animation:none!important;transition:none!important}}
+    </style>
+    <script type="module" crossorigin src="./assets/index-CWh9j0Ri.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/BgmPlayer-B3KQUpjw.js">
+    <link rel="preload" as="style" data-shell-style  crossorigin href="./assets/BgmPlayer-D8pe4zHV.css">
+    <link rel="preload" as="style" data-shell-style  crossorigin href="./assets/index-BwEi5_Vo.css">
+  </head>
+  <body>
+    <!-- The same dies are used by the opening dial and the wrapper. Keep them when the curtain is removed. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+      <defs id="prism-dies">
+        <g id="die-pokemon" data-enamel="#963438">
+          <path d="M50 9a41 41 0 1 1 0 82a41 41 0 1 1 0-82 M50 33a17 17 0 1 0 0 34a17 17 0 1 0 0-34 M10 45h24m32 0h24M10 55h24m32 0h24 M23 65q7 13 20 15"/>
+          <path fill="currentColor" stroke="none" d="M17 40A34 34 0 0 1 83 40H69Q50 16 31 40Z M50 41a9 9 0 1 1 0 18a9 9 0 1 1 0-18"/>
+        </g>
+        <g id="die-sakura" data-enamel="#9c497b">
+          <path d="M29 12H70Q77 12 77 19V81Q77 88 70 88H29Q23 88 23 81V19Q23 12 29 12Z M31 19V81M40 21H66L70 25V32M40 79H66L70 75V68 M48 65Q54 71 63 66 M42 34Q49 28 57 30"/>
+          <path fill="currentColor" stroke="none" d="M53 29L58 43L73 43L61 52L66 67L53 58L40 67L45 52L33 43L48 43Z M5 34L23 40V52Q9 50 5 34M9 51L23 57V65Q12 63 9 51M95 34L77 40V52Q91 50 95 34M91 51L77 57V65Q88 63 91 51"/>
+        </g>
+        <g id="die-yugioh" data-enamel="#91602a">
+          <path d="M50 87L9 23H91Z M46 21C32 5 68 5 54 21 M17 34l-8 3 8 14 10-1M83 34l8 3-8 14-10-1M32 62l-2 7 10 10 3-4M68 62l2 7-10 10-3-4 M27 43Q50 21 73 43Q50 64 27 43Z M60 51C64 67 48 68 53 61M50 54L45 64"/>
+          <path fill="currentColor" stroke="none" d="M50 35a8 8 0 1 1 0 16a8 8 0 1 1 0-16M23 31L40 28L31 34Z M77 31L60 28L69 34Z"/>
+        </g>
+        <g id="die-digimon" data-enamel="#296494">
+          <path d="M26 24L32 12H66L73 24L85 15L90 20L82 32C98 42 96 63 76 69L65 87H35L24 69C-1 61 3 33 26 24Z M50 23a27 27 0 1 1 0 54a27 27 0 1 1 0-54 M33 35H67V65H33Z M43 17H57 M43 82H57"/>
+          <path fill="currentColor" stroke="none" d="M15 40a4 4 0 1 0 0 8a4 4 0 1 0 0-8M15 52a4 4 0 1 0 0 8a4 4 0 1 0 0-8M85 44a6 6 0 1 0 0 12a6 6 0 1 0 0-12M46 40H54V46H60V54H54V60H46V54H40V46H46Z"/>
+        </g>
+        <g id="die-mtg" data-enamel="#5b467f">
+          <path d="M24 32L30 18H70L76 32M15 45L11 56L17 74H83L89 56L85 45 M15 45L6 15Q18 27 35 27H65Q82 27 94 15L85 45Z M26 37H36 M64 37H74 M33 81Q48 92 64 79 M50 22L60 34L50 46L40 34Z"/>
+          <path fill="currentColor" stroke="none" d="M14 45L24 66L31 45L40 56L44 45ZM86 45L76 66L69 45L60 56L56 45Z M32 74L38 61L43 74M68 74L62 61L57 74M50 28L53 34L50 40L47 34Z"/>
+        </g>
+        <g id="die-riftbound" data-enamel="#156961">
+          <path d="M50 5L86 25V72L50 93L14 72V25Z M14 25L50 46L86 25M50 68V93 M32 15L68 36V54L50 65L32 54V36L68 15 M14 54L29 64L30 81M86 54L71 64L70 81"/>
+          <path fill="currentColor" stroke="none" d="M50 12L61 19L50 26L39 19Z M38 46L50 52L62 46V52L50 59L38 52Z M21 36L27 39V54L21 50Z M79 36L73 39V54L79 50Z"/>
+        </g>
+        <g id="die-lorcana" data-enamel="#31538d">
+          <path d="M34 68Q30 51 41 36Q55 18 88 9L81 26L71 29L78 31Q69 53 42 59M25 79Q49 38 74 21M13 74H32L38 81V89H7V81Z M14 67H27 M52 85H83"/>
+          <path fill="currentColor" stroke="none" d="M40 54Q42 29 80 15Q56 28 40 54M66 51L64 63L79 65L64 67L66 80L62 68L51 65L62 62Z M25 30L22 37L29 40L22 42L20 52L18 42L11 40L19 37Z"/>
+        </g>
+        <g id="die-sgs" data-enamel="#236453">
+          <path d="M14 56H86V78L78 86H22L14 78Z M14 67H86 M22 56L28 48H71L78 56M21 75H79 M30 47Q16 40 28 26L23 18L37 20L49 10L62 19L76 15L71 28Q87 37 69 47 M41 27L50 35L59 27 M38 39L46 45H55L63 39 M33 79V85M50 79V85M67 79V85"/>
+          <path fill="currentColor" stroke="none" d="M25 31L38 29L42 36L32 36Z M75 31L62 29L58 36L68 36Z M44 21L50 15L56 21L50 27Z M20 60H80V63H20Z"/>
+        </g>
+      </defs>
+    </svg>
+    <div id="startup-curtain">
+      <div class="focus">
+        <svg class="glass" viewBox="0 0 400 423" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lapis" x2=".82" y2="1"><stop stop-color="#fffbee"/><stop offset=".24" stop-color="#9fd9ec"/><stop offset=".53" stop-color="#354b75"/><stop offset=".88" stop-color="#08182e"/><stop offset="1" stop-color="#82abbc"/></linearGradient>
+            <linearGradient id="mist87" x2="1" y2=".6"><stop stop-color="#b8fffc"/><stop offset=".27" stop-color="#6298b7"/><stop offset=".8" stop-color="#162846"/><stop offset="1" stop-color="#131935"/></linearGradient>
+            <radialGradient id="burst87"><stop stop-color="#fff"/><stop offset=".14" stop-color="#ffda9e" stop-opacity=".86"/><stop offset="1" stop-color="#e99e57" stop-opacity="0"/></radialGradient>
+            <path id="star87" d="M-14 0Q-1 -1 0 -17Q1 -1 14 0Q1 1 0 17Q-1 1 -14 0" fill="#fff6cd"/>
+            <g id="socket" stroke-width=".8">
+              <circle r="23" fill="#091420" stroke="#b5915c"/>
+              <circle r="20" stroke="#927340" opacity=".58"/>
+            </g>
+            <path id="shaft" d="M0 0L133 -2L133 3Z" fill="currentColor" opacity=".35"/>
+          </defs>
+          <g stroke="#d4ad6a" stroke-width=".6">
+            <circle cx="200" cy="207" r="156" opacity=".68"/>
+            <circle cx="200" cy="207" r="149" opacity=".23"/>
+            <circle cx="200" cy="207" r="122" stroke-dasharray=".9 5.09" opacity=".65"/>
+            <g class="sweep"><circle cx="200" cy="207" r="128" stroke-dasharray=".7 6" stroke-width="4" opacity=".5"/><circle cx="200" cy="207" r="128" stroke-dasharray="1 99.53" stroke-width="9"/><circle cx="200" cy="79" r="2" fill="#ffe6a1"/></g>
+          </g>
+          <g stroke="#ffe3a9" color="#ffe3a9" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+            <g transform="translate(356 207)"><use href="#socket"/><use href="#die-pokemon" transform="translate(-18 -18) scale(.36)"/></g>
+            <g transform="translate(310 317)"><use href="#socket"/><use href="#die-sakura" transform="translate(-18 -18) scale(.36)"/></g>
+            <g transform="translate(200 363)"><use href="#socket"/><use href="#die-yugioh" transform="translate(-18 -18) scale(.36)"/></g>
+            <g transform="translate(90 317)"><use href="#socket"/><use href="#die-digimon" transform="translate(-18 -18) scale(.36)"/></g>
+            <g transform="translate(44 207)"><use href="#socket"/><use href="#die-mtg" transform="translate(-18 -18) scale(.36)"/></g>
+            <g transform="translate(90 97)"><use href="#socket"/><use href="#die-riftbound" transform="translate(-18 -18) scale(.36)"/></g>
+            <g transform="translate(200 51)"><use href="#socket"/><use href="#die-lorcana" transform="translate(-18 -18) scale(.36)"/></g>
+            <g transform="translate(310 97)"><use href="#socket"/><use href="#die-sgs" transform="translate(-18 -18) scale(.36)"/></g>
+          </g>
+          <g transform="translate(200 207)">
+            <use href="#shaft" color="#ffa391"/><use href="#shaft" color="#eeabd0" transform="rotate(45)"/>
+            <use href="#shaft" color="#f4ca82" transform="rotate(90)"/><use href="#shaft" color="#79c8ff" transform="rotate(135)"/>
+            <use href="#shaft" color="#c3a4ff" transform="rotate(180)"/><use href="#shaft" color="#98f4d7" transform="rotate(225)"/>
+            <use href="#shaft" color="#96a8ff" transform="rotate(270)"/><use href="#shaft" color="#96eabc" transform="rotate(315)"/>
+          </g>
+          <g transform="translate(23 -3)">
+            <use href="#star87" transform="translate(75 136) scale(.49)"/><use href="#star87" transform="translate(243 333) scale(.52)"/><use href="#star87" transform="translate(117 42) scale(.23)"/>
+          <path d="M177 102 279 278H75Z" fill="url(#lapis)" stroke="#faefc5" stroke-width="1.35"/>
+          <path d="M177 102 163 158 75 278 177 246Z" fill="#b7edff" opacity=".38"/>
+          <path d="M177 103 216 194 178 246 268 271Z" fill="#0c2037"/>
+          <path d="M75 278 177 245 279 278 159 268Z" fill="#e0b89d"/>
+          <path d="M177 112 92 268H262Z" fill="#071626" stroke="#aee9f6" stroke-width=".7"/>
+          <path d="M177 114 127 258 92 267Z" fill="#4c6b89"/>
+          <path d="M177 114 127 258 187 236Z" fill="url(#lapis)" opacity=".72"/>
+          <path d="M259 265 126 258 189 234 207 179Z" fill="url(#mist87)"/>
+          <path d="M177 114 187 236 207 178Z" fill="#233554"/>
+          <path class="glint" fill="#fdf6ee" d="M145 207 212 193 220 211 155 228Z"/>
+          <path stroke="#f3e1bd" opacity=".7" stroke-width=".7" d="M127 258 177 113 187 236 92 267M75 278 127 258 259 267 279 278M207 179 187 236 258 267"/>
+          <path d="M45 210 123 212 218 202" stroke="#ffcb82" stroke-width="6" opacity=".22"/>
+          <path class="line" d="M45 210 123 212 218 202" stroke="#fffbe8" stroke-width="2.3"/>
+          <g class="spark"><circle cx="217" cy="202" r="48" fill="url(#burst87)"/><use href="#star87" transform="translate(217 202) scale(1.6)"/></g>
+          <use href="#star87" transform="translate(122 212) scale(.85)"/><use href="#star87" transform="translate(177 103) scale(.58)"/>
+          </g>
+        </svg>
+        <div class="wordmark">PRISMPACK</div>
+        <div class="plate-name">典藏开卡馆</div>
+      </div>
+      <div class="meter" role="status">
+        <div class="track"><div id="startup-curtain-fill"></div></div>
+        <span id="startup-curtain-status">开馆中</span>
+        <button class="delay" type="button" onclick="location.reload()">重新开馆</button>
+      </div>
+    </div>
+    <script>
+      window.setTimeout(function(){
+        var screen=document.getElementById('startup-curtain');
+        if(screen && !screen.classList.contains('is-ready'))screen.classList.add('waiting');
+      },12000)
+    </script>
+    <div id="app"></div>
+  </body>
+</html>

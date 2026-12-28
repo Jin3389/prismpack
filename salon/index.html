@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="theme-color" content="#0e0a09">
+ <link rel="icon" href="data:,">
+ <link rel="preload" as="script" href="night.js?v=night93">
+ <link rel="preload" href="Ship.woff?v=night57" as="font" type="font/woff" crossorigin>
+ <link rel="stylesheet" href="rouge.css?v=night93">
+ <link rel="stylesheet" href="crossing.css?v=night93">
+ <link rel="stylesheet" href="Spotlight.css?v=night93">
+ <link rel="stylesheet" href="Broadside.css?v=night93">
+ <link rel="stylesheet" href="Fan.css?v=night93">
+ <title>归潮号 · 夜渡二十一</title>
+ <script defer src="night.js?v=night93"></script>
+</head>
+<body>
+ <main id="cabinet" aria-label="归潮号，夜渡二十一">
+  <div id="deck">
+   <div id="feltShade" aria-hidden="true"></div>
+   <div id="view" aria-hidden="true"></div>
+
+   <div id="surface" aria-hidden="true"></div>
+   <canvas id="rail" aria-hidden="true" width="852" height="62"></canvas>
+   <div id="live"></div>
+   <div id="flights" aria-hidden="true"></div>
+   <canvas id="arms" width="548" height="360" aria-hidden="true"></canvas>
+   <div id="guestHands" aria-hidden="true"></div>
+   <div id="flip" aria-hidden="true"></div>
+   <canvas id="baize" width="2" height="2" aria-hidden="true"></canvas>
+   <canvas id="dealHand" aria-hidden="true" width="2" height="2"></canvas>
+   <button id="playCoin" data-do="spin" aria-label="看红绡转筹码"></button>
+   <div id="booth" aria-hidden="true">
+    <div class="falloff"></div><div class="blade83 above"></div><div class="blade83 below"></div>
+    <div id="iris84"></div><div id="projection"></div>
+   </div>
+   <nav>
+    <button data-do="leave" aria-label="暂离"><svg viewBox="0 0 48 48"><path d="M31 6 12 24l19 18"/></svg></button>
+    <button data-do="audio" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="M4 16h9L25 6v36L13 32H4Z"/><path d="M31 15q9 9 0 18m6-24q16 15 0 30"/><path class="mute-line" d="M6 43 42 5"/></svg></button>
+    <button data-do="help" aria-label="牌约与图录"><svg viewBox="0 0 48 48"><path d="M24 11Q14 4 3 6v32q11-2 21 4 10-6 21-4V6Q34 4 24 11v31"/></svg></button>
+   </nav>
+   <button class="passbook" data-do="register">换桌</button>
+   <button class="who" data-do="profile"><b>红绡</b><i></i>收藏家</button>
+   <div id="tip" role="status" aria-live="polite"></div>
+  </div>
+  <div id="blind" hidden><section role="dialog" aria-label="归潮号" aria-modal="true" tabindex="-1" id="leaf"></section></div>
+ </main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Tactile UI Foley SFX (`ui-tick.mp3`, `ui-light.mp3`, `ui-heavy.mp3`,
+`ui-confirm.mp3`, `ui-cancel.mp3`, `ui-deny.mp3`, `ui-drop.mp3`, `ui-chime.mp3`)
+are transcoded and EQ-shaped from Kenney "Interface Sounds" (CC0 1.0 Universal,
+public domain, https://www.kenney.nl/assets/interface-sounds).

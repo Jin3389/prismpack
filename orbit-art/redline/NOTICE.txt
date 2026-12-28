@@ -1,0 +1,4 @@
+RedHan is a renamed Black-weight subset of Noto Sans SC. See Noto-OFL.txt.
+RedRace is a renamed subset of Barlow Condensed Black. See Barlow-OFL.txt.
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+https://github.com/google/fonts/tree/main/ofl/barlowcondensed

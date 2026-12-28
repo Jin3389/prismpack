@@ -1,0 +1,157 @@
+/* Black and vermilion masks for the two wild ranks. */
+.card .masque90{inset:2% 16%;width:68%;height:96%}
+.card.joker90 .index,#deck .card.joker90 .index{font:900 17cqw/1.04 Port,serif}
+.card.joker90 .index b,#deck .card.joker90 .index b{line-height:1.04}
+.card .index:nth-of-type(2){inset:auto 2% 2% auto;transform:rotate(180deg)}
+.card.joker90 .index:nth-of-type(2){bottom:6%}
+/* Keep indices legible on a short handset. On a long hand expose the
+   whole top-left corner of each card before starting a second row. */
+#deck .fan90.dealer .index{font-size:22cqw}
+#deck .fan90.fold90 .index{font-size:24cqw}
+#deck .tile.own.fan90:active{filter:none}
+#deck .tile.own.fan90{--rest:0px;--lift:0px;--lean:0deg}
+#deck .own.fan90>.card{
+ transform-origin:50% 88%;
+ transform:translateY(calc(var(--rest) + var(--lift))) rotateX(var(--lean));
+ transition:transform .23s cubic-bezier(.18,.76,.26,1.35);
+}
+#deck .own.fan90.called90{--rest:calc(-41px + 28px * var(--tight))}
+#deck .own.fan90.fold90.called90{--rest:-6px}
+#deck .own.fan90.gripped90>.card{
+ transition:transform .065s ease-out;
+ box-shadow:inset 0 0 0 4px #ffedb3,0 4px 0 #ca9044,-9px 23px 9px #030919a8
+}
+/* The letterpress seal travels on the card. Red ink is public, teal
+   ink is a private glimpse. Both remain visible behind the next card. */
+.fan90{--wax:#851b12;--lip:#b63e26}
+.fan90.peek90{--wax:#103848;--lip:#247372}
+.fan90:where(.called90.own,.peek90,.gripped90)>.card:after{
+ content:'亮';position:absolute;display:grid;place-items:center;left:0;top:42%;
+ width:22%;aspect-ratio:1.06;padding-inline-end:2%;
+ color:#ffe6a9;font:900 15.4cqw/1 Port,serif;text-shadow:1px 1px #341007;
+ background:linear-gradient(105deg,var(--lip),var(--wax) 55%);
+ border-block:2px solid #e5b162;
+ clip-path:polygon(0 0,80% 0,100% 50%,80% 100%,0 100%);
+ pointer-events:none;
+}
+.fan90.peek90>.card:after{content:'探';width:26%;font-size:18cqw}
+.fan90.gripped90>.card:after{opacity:.65}
+.fan90.fold90:is(.called90.own,.peek90,.gripped90)>.card:after{
+ content:'';height:10%;width:8%;top:0;left:27%;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);border:0
+}
+#deck .fan90.own.called90>.card{
+ box-shadow:inset 0 0 0 3px #fff1bc,inset 0 0 0 5px #bd893d,0 3px 0 #e6c187,3px 8px 1px #15090585,-13px 15px 3px #00090b94
+}
+@media(prefers-reduced-motion:no-preference){
+ #deck .own.called90>.card:after{animation:ink90 .28s ease-out}
+ @keyframes ink90{from{transform:translateX(-87%)}to{transform:none}}
+ .fan90 .unmask90{animation:turnOver90 .26s cubic-bezier(.22,.66,.29,1)}
+ @keyframes turnOver90{
+  from{transform:translateY(-7%) rotateY(-88deg)}
+  70%{transform:translateY(1%) rotateY(5deg)}
+  to{transform:none}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #deck .tile.own.fan90>.card{transition:none;transform:none}
+}
+/* Leave an air gap above the lifted fan on 16:9 phones. */
+#deck .tile.own.fan90{scale:calc(1 - var(--tight) * .19)}
+#deck .tile.dealer.fan90{scale:calc(1 - var(--tight) * .223)}
+#deck:has(.fan90) .purse span{translate:0 -8px}
+#deck:has(.fan90) .points.mine small{white-space:nowrap}
+#deck:has(.fan90) .risk{top:calc(1357px + 34px * var(--tight))}
+#deck:has(.fan90) .formula:not(.final) small{letter-spacing:1px}
+#deck .profile small,#deck .mine small{white-space:nowrap}
+#deck .profile:has(strong:empty) strong{font-family:Port}
+#deck .trail85 span.wild90{font-family:Port;line-height:.92;font-size:min(28px,calc(112px / var(--count)));white-space:nowrap}
+#deck[data-phase=inspect] #rail{visibility:hidden}
+#deck[data-phase=inspect] .cutter{padding-inline:144px 128px;gap:16px}
+#deck[data-phase=inspect] .cutter div{min-width:0}
+#deck[data-phase=inspect] .terms{top:1682px}
+#deck[data-phase=inspect] .terms small{margin-top:2px}
+#deck .boarding .rankstrip i:last-child{font-family:Cut,Port,serif}
+
+/* The lower edge curls towards the player. The dark stock recedes to
+   the tangent and the ivory underside rolls up across it. */
+#deck .tile.cupped91{
+ --curl:0;--crease:calc(var(--curl) * 31%);--belly:calc(var(--curl) * 25%);
+ --tilt:calc(var(--curl) * 5deg);
+ transform-style:flat;overflow:visible;container-type:size
+}
+#deck .tile.read91{--curl:.90}
+#deck .cupped91:is(.bending91,.read91)>.reverse{
+ clip-path:polygon(0 0,100% 0,100% calc(100% - var(--belly)),86% calc(100% - var(--belly)),48% calc(100% - var(--belly)),0 calc(100% - var(--crease)));
+ transform:translateY(var(--lift)) rotateX(var(--lean));transition:none
+}
+.cupped91:is(.bending91,.read91):before{
+ content:"";position:absolute;inset:0 1% var(--belly) -3%;
+ border-radius:8% 6% 17% 11%;background:#0b1517;
+ transform:translateY(var(--lift)) rotateX(var(--lean));
+ box-shadow:-5px 8px 2px #00040884,0 11px 15px #0013158f
+}
+.bend91{
+ position:absolute;inset:auto 0 calc(var(--curl) * 25%) 0;height:55%;
+ pointer-events:none;transform-origin:45% 100%;
+ transform:translateY(var(--lift)) skewY(var(--tilt)) rotateX(var(--lean)) scaleY(var(--curl));
+ border-radius:7% 42% 5% 5% / 11% 25% 16% 20%;
+ box-shadow:-6px -9px 15px #0a100c88,0 3px 1px #e9b863,inset 1px 3px #fff3c7;
+ overflow:hidden;backface-visibility:hidden;background:#fbe0ac;
+ color:#171423;text-shadow:none
+}
+.bend91:is(.heart,.diamond){color:#9c2015}
+.paper91{
+ position:absolute;inset:0;
+ background:linear-gradient(171deg,#fff0c9 4%,#f9d79a 71%,#e7af6e);
+ border-radius:inherit
+}
+.paper91:before,.paper91:after{content:"";position:absolute;inset:0;pointer-events:none}
+.paper91:before{opacity:.075;background:url(reels/paper.webp) center/cover;mix-blend-mode:multiply}
+.paper91:after{
+ background:linear-gradient(178deg,#fffad2 0%,transparent 6%,transparent 47%,#99501a24 67%,#75400d59 80%,#f2c28077 92%,#ffeba6e6 96%,#874317b0);
+ border-radius:inherit;box-shadow:inset 2px 3px 1px #fff2c5
+}
+#deck .paper91>b,#deck .paper91>i{
+ position:absolute;display:grid;place-items:center;left:3%;width:32%;top:4%;height:45%;
+ font:700 34cqw/.92 Cut,Port,serif;letter-spacing:-.03em;font-variant-numeric:lining-nums;text-shadow:none
+}
+#deck .paper91>i{font-size:23cqw;letter-spacing:0;top:52%;height:29%}
+#deck .paper91 .pair91{transform:scaleX(.72);letter-spacing:-.09em}
+.ink91{position:absolute;inset:6% 0 auto 11%;height:164%;overflow:hidden;
+ opacity:clamp(0,calc((var(--curl) - .53) * 5),1);clip-path:inset(0 0 0 28%)}
+#deck .paper91 .ink91 .index{display:none}
+.ink91 svg{position:absolute;fill:currentColor}
+#deck .paper91 .ink91 .print{left:27%!important;right:4%!important;top:1%!important}
+#deck .paper91 .ink91 .masque90{left:23%;top:1%}
+#deck .paper91>b{opacity:clamp(0,calc((var(--curl) - .41) * 8),1)}
+#deck .paper91>i{opacity:clamp(0,calc((var(--curl) - .10) * 9),1)}
+#deck .paper91>i svg{height:.87em;width:.87em}
+#deck .wild91 .paper91>b{font:700 30cqw/1 Port}
+#deck .wild91 .paper91>i{font:700 23cqw/1 Port}
+#deck .slim91 .paper91{width:100%}
+#deck .slim91 .paper91>:is(i,b){left:1%;width:24%;font-size:29cqw}
+#deck .slim91 .paper91>i{font-size:23cqw}
+#deck .slim91 .paper91>b{letter-spacing:-.04em}
+#deck .slim91 .bend91{transform:translateY(var(--lift)) skewY(2deg) scaleY(var(--curl))}
+#deck .tile.own.fold90.cupped91 .bend91{bottom:calc(52% * var(--curl));height:54%}
+#deck .tile.own.fold90.cupped91{--belly:calc(var(--curl) * 53%);--crease:var(--belly)}
+#deck .tile.shut91:not(.bending91) .card:after{
+ content:"";position:absolute;inset:71% 1% 0;
+ background:linear-gradient(168deg,transparent 34%,#fff1bd42 67%,#fff1bd8c 73%,#2210003b 98%);
+ pointer-events:none
+}
+#deck .tile.gripped90 .bend91{box-shadow:0 0 0 4px #ffedb3,0 6px 8px #36161086}
+#deck .own.fan90:is(.called90,.gripped90)>.card:after{display:none}
+#deck .tile.own.called90:not(.fold90){--rest:calc(-50px + 27px * var(--tight))}
+#deck .formula.look91 b{font:700 50px/1.18 Port;letter-spacing:5px}
+#deck .formula.look91 small{font-size:30px;color:#efd3a5}
+#deck .tile.own.shut91,#deck .tile.own.read91{touch-action:none}
+#deck .points.mine[data-do=look] strong,#deck .profile:has(small) strong{font-family:Tide,Port,serif}
+#deck[data-beat=consider] .formula b,#deck[data-beat=study] .formula b,#deck[data-beat=knock] .formula b,
+#deck[data-beat=hold] .formula b,#deck[data-beat=signal] .formula b,#deck[data-beat=draw] .formula b{
+ font-size:52px;line-height:1.12;letter-spacing:2px
+}
+#deck .tile.offer91 .bend91{box-shadow:0 0 0 5px #ffffd5,-5px -7px 19px #ffcd6099}
+#deck:is([data-beat=consider],[data-beat=signal],[data-beat=knock],[data-beat=hold],[data-beat=draw],[data-beat=yield]) :is(.stand,.draw){opacity:.55}
+#deck[data-beat=yield] .formula b{font:700 48px/1.2 Port}

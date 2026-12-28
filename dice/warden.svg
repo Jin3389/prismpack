@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" preserveAspectRatio="none">
+<defs>
+<linearGradient id="brass"><stop stop-color="#834627"/><stop offset=".16" stop-color="#ffe291"/><stop offset=".26" stop-color="#af6532"/><stop offset=".76" stop-color="#dda360"/><stop offset=".89" stop-color="#ffde8f"/><stop offset="1" stop-color="#7c3b29"/></linearGradient>
+</defs>
+<path d="M0 3L34 5L123 2L160 3L149 20L160 38L104 36L50 39L0 37L11 19Z" fill="#080b13"/>
+<path d="M0 1L30 3L119 0L160 1L148 19L160 36L130 35L28 38L0 35L11 19Z" fill="url(#brass)"/>
+<path d="M3 3L31 5L120 2L156 3L145 19L155 34L132 33L27 36L4 34L14 19Z" fill="#202635"/>
+<path d="M9 6L31 11L30 29L12 32L16 25L20 28L17 17L16 13M150 6L128 9L128 29L148 32L142 20Z" fill="#0c101b"/>
+<path d="M30 4L130 1L136 30L125 34L25 37L22 10Z" fill="#172031"/>
+<path d="M31 5L115 3L126 4L31 7L26 20L26 8ZM30 33L105 32L127 30L103 33L30 35Z" fill="#53626a" opacity=".5"/>
+<path d="M15 7L24 11L23 25L17 30L21 22L20 12ZM145 6L136 10L137 24L143 29L139 21L140 11Z" fill="url(#brass)"/>
+<path d="M10 4L30 4L29 6ZM147 32L127 34L124 32Z" fill="#ffe2a2"/>
+</svg>

@@ -1,0 +1,1 @@
+import"./BgmPlayer-B3KQUpjw.js";import{o as t}from"./Cabinets-BgqnNPnZ.js";const c=new URLSearchParams(location.search),e=c.has("redline")?"redline":"eclipse",a=c.has("practice")||c.get(e)==="practice";document.title=(e==="redline"?"爆缸":"日蚀")+(a?" · 免费试玩":"");t({practice:a,selectMode:()=>location.replace("?"+e+(a?"":"&practice")),exit:()=>location.replace("./?arcade="+e)},e);
