@@ -2,6 +2,10 @@
 
 ## 手机试拆
 
+[万智牌 · 光尘与沸潮](https://jin3389.github.io/prismpack/?reveal=glow)
+
+依次是 Land Tax 光帘、天堂鸟升流、灰袍甘道夫的蓝红沸潮、至尊魔戒，以及原生 T2 的 Stormcatch Mentor。翻正后点 T1 到 T4 试播不同等级的演出，卡面上标注的印次、稀有度和工艺保持不变。点「合看」下拉菜单切换图层。选「只看演出」后可连续重播同一张原画。天堂鸟是素面原印，适合观察背景与插画。
+
 [正常开卡](https://jin3389.github.io/prismpack/) · [跨系列工艺对照](https://jin3389.github.io/prismpack/?reveal=finish) · [压纹与闪面对照](https://jin3389.github.io/prismpack/?reveal=stock)
 
 推荐手机竖屏，在浏览器中打开。横向撕开混包，翻牌后按住卡面缓慢转动，快划切换下一张。试拆包使用固定印次，保留卡池原有的稀有度和工艺，不写入收藏。
