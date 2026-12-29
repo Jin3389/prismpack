@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b111b"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+<title>棱镜 · 四层审看 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b111b;color:#eef1f7;font:14px/1.55 system-ui,"PingFang SC",sans-serif;color-scheme:dark}
+main{max-width:550px;margin:0 auto;padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+header,.frame,.links{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:56px}h1{font-size:14px;letter-spacing:.05em;margin:0;font-weight:500;color:#b8c5d7}
+h1 b{color:#f3d9ac;letter-spacing:.12em;font:600 18px Georgia,"Songti SC",serif;margin-right:14px}
+button,select,summary,a{font:inherit;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none;color:#f1d5a4;padding:9px 0}
+#live{background:#f5ddb5;color:#201b12;padding:8px 13px;border-radius:10px;font-weight:550}
+video{display:block;border-radius:9px;aspect-ratio:720/1652;max-width:100%;margin:auto;height:calc(100vh - 178px);height:max(275px,calc(100dvh - 178px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));max-height:980px;object-fit:contain}
+.frame{margin:10px 0 4px}button,select{color:#e8ebee;background:#151e2a;border:1px solid #2e3948;border-radius:9px;padding:0 9px;height:42px}
+button{flex:0 0 44px;font-size:20px}select{flex:1;min-width:0;color:#fae6c4;text-overflow:ellipsis}
+.links{font-size:13px;color:#aabbce}.links a{color:#c1d5ea}
+p{font-size:14px;color:#afbed0;margin:12px 0 18px;line-height:1.8}
+details{border-top:1px solid #2a3846;padding:13px 0}summary{color:#d6deea}details a{display:block}
+#stop{font-size:13px;color:#edcc91}
+@media(orientation:landscape) and (max-height:540px){video{height:84dvh}}
+</style></head><body>
+<main>
+<header><h1><b>棱镜</b>四层审看 02</h1><a href="Layer.html?c=66" id="live">实卡切层 ↗</a></header>
+<video src="Four.mp4" poster="poster.jpg" preload="none" muted playsinline webkit-playsinline controls aria-label="四种状态同帧比较"></video>
+<div class="frame">
+<button aria-label="上一张" id="prev">‹</button>
+<select id="cards" aria-label="选择影片中的卡牌"><option>01　Land Tax · 66</option><option>02　Land Tax · 86</option><option>03　Blood Moon · 77</option><option>04　Blood Moon · 97</option><option>05　Bitterblossom · 92</option><option>06　Omniscience · 90</option><option>07　晓冠日向</option><option>08　月城雪兔</option><option>09　星尘龙</option></select>
+<button aria-label="下一张" id="next">›</button>
+</div>
+<div class="links"><a href="Layer.html?c=66&n=70" id="stop">放大此刻 · 原位对照 ↗</a><a href="Four.mp4">原片 01:21 ↗</a></div>
+<p id="oops" hidden>影片未能加载。可直接打开实卡互动，或用 Safari 播放原片。</p>
+<p>每张 9 秒。左上是原卡，右上只加工艺，左下只加演出，右下全部打开。影片适合看动作，细纹和反光请进「实卡切层」。首轮加载后只按需读取当前卡图。</p>
+<details><summary>怎么对比同一张插画</summary>
+<p>右上角进入实卡。暂停后切换图层，点「换同画」保留时间与角度。点卡名还能选 48 个印次。对照印次的原图本身可能不同，先用同一印次开关图层，再换印次。</p>
+<a href="Layer.html?c=86&n=70&v=art">Land Tax · 86　正视原卡</a>
+<a href="Layer.html?c=97&n=384">Blood Moon · 97　右倾</a>
+<a href="Layer.html?c=92&n=504">Bitterblossom · 92　回正</a>
+</details>
+<details><summary>看完再读 · 研究结论与复核数据</summary>
+<a href="After.pdf">第二轮审看报告 PDF ↗</a><a href="Study.zip" download>印次表、测量记录与复核脚本 ZIP ↓</a>
+<a href="../motion-01/">回看第一轮运动盲测 ↗</a></details>
+</main>
+<script>
+const v=document.querySelector('video'),cards=document.getElementById('cards')
+const keys=['66','86','77','97','92','90','ward','snow','sync']
+let block=0,pending=null
+function sync(i,t){
+ block=i;cards.selectedIndex=i
+ document.getElementById('live').href='Layer.html?c='+keys[i]
+ document.getElementById('stop').href='Layer.html?c='+keys[i]+'&n='+Math.max(0,Math.min(535,Math.floor(t*12)*5))
+}
+function go(i){
+ const j=(i+9)%9;sync(j,0)
+ pending=j*9
+ if(v.readyState>=1){v.currentTime=pending;pending=null}
+ v.play().catch(()=>{})
+}
+v.onloadedmetadata=()=>{if(pending!==null){v.currentTime=pending;pending=null}}
+function follow(){
+ if(v.seeking||pending!==null||!v.readyState)return
+ const j=Math.min(8,Math.floor(v.currentTime/9))
+ sync(j,v.currentTime-j*9)
+}
+v.ontimeupdate=follow;v.onpause=follow;v.onseeked=follow
+v.onerror=()=>document.getElementById('oops').hidden=false
+cards.onchange=()=>go(cards.selectedIndex)
+document.getElementById('next').onclick=()=>go(block+1)
+document.getElementById('prev').onclick=()=>go(block-1)
+document.getElementById('stop').addEventListener('click',()=>{v.pause();follow()})
+</script></body></html>
