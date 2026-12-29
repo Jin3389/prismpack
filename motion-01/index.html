@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1017">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>棱镜 · 运动盲看 01</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1017;color:#e9edf2;font:15px/1.5 system-ui,"PingFang SC",sans-serif;color-scheme:dark}
+main{max-width:620px;margin:auto;padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 28px) max(14px,env(safe-area-inset-left))}
+header,nav,.foot,.resources{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:54px}h1{font-weight:500;font-size:15px;letter-spacing:.06em;margin:0}h1 b{color:#f2d7a3;margin-right:14px;letter-spacing:.14em;font:600 18px Georgia,"Songti SC",serif}
+a{text-decoration:none;color:#e9cf9f;padding:9px 0}header a{font-size:14px}
+button,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{flex:1;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:#a8b5c5;height:40px}
+nav{justify-content:center;padding:3px;background:#161e29;gap:3px;border-radius:12px}
+nav button{height:36px;font-size:14px}
+button[aria-pressed=true]{color:#ffe4b8;background:#34302b;border-color:#796647}
+video{display:block;margin:10px auto;background:#080d14;max-width:100%;width:auto;height:calc(100vh - 198px);height:max(250px,calc(100dvh - 198px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));max-height:1000px;aspect-ratio:520/1192;object-fit:contain;border-radius:9px}
+video.paired{aspect-ratio:1080/1216;height:auto;width:100%;max-height:calc(100dvh - 148px)}
+#jump{display:flex;gap:7px}#jump button{font-variant-numeric:tabular-nums;border-color:#29323e;background-color:#111822}
+#jump button[aria-pressed=true]{border-color:#967948;color:#ffe4b8;background:#2c2824}
+.foot,p{font-size:13px;color:#a9b7c6}.foot a{color:#c0d5e9}.foot{margin-top:3px}
+p{margin:12px 0 18px;line-height:1.8}details{border-top:1px solid #2a3240}summary{padding:14px 0;font-size:14px;color:#bfcad6}.resources{justify-content:flex-start;gap:22px;font-size:14px}
+#oops{color:#fedc9a}
+@media (orientation:landscape) and (max-height:520px){video,video.paired{height:90dvh;width:auto;max-height:90dvh}}
+</style>
+<main>
+<header><h1><b>棱镜</b>运动盲看 01</h1><a href="Blind.html">实卡互动 ↗</a></header>
+<nav aria-label="观看方式">
+<button aria-pressed="true">竖屏盲看</button><button aria-pressed="false">同步对照</button>
+</nav>
+<video src="Blind.mp4" poster="start.jpg" preload="none" controls playsinline webkit-playsinline muted aria-label="竖屏盲看"></video>
+<div id="jump" role="group" aria-label="跳到组首">
+<button aria-pressed="true">01</button><button aria-pressed="false">02</button><button aria-pressed="false">03</button><button aria-pressed="false">04</button>
+</div>
+<div class="foot"><span id="runtime">每版 12 秒 · 共 2 分钟</span><a id="raw" href="Blind.mp4">原片播放 ↗</a></div>
+<p id="oops" hidden>视频加载失败。可以点「原片播放」，或用 Safari 打开实卡互动。</p>
+<p>先看第一眼最喜欢哪版，再切到同步对照。每组字母独立，也可以选「没区别」。实卡互动里能暂停、转动卡片和记录选择。</p>
+<details><summary>看完再打开 · 版本揭晓与复盘</summary>
+<div class="resources"><a href="After.pdf">研究报告 PDF ↗</a><a href="Study.zip" download>实验档案 ZIP ↓</a></div>
+</details>
+<noscript><a href="Compare.mp4">同步对照原片</a></noscript>
+</main>
+<script>
+const v=document.querySelector('video'),tabs=[...document.querySelectorAll('nav button')],jump=[...document.querySelectorAll('#jump button')]
+const start=[[0,36,60,96],[0,12,24,36]]
+let mode=0,group=0,pending=null
+function mark(buttons,i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+function choose(i){
+  group=i;mark(jump,i)
+  pending=start[mode][i]
+  if(v.readyState>=1){v.currentTime=pending;pending=null}
+  v.play().catch(()=>{})
+}
+v.addEventListener('loadedmetadata',()=>{if(pending!==null){v.currentTime=pending;pending=null}})
+v.addEventListener('timeupdate',()=>{
+  if(pending!==null||!v.readyState||v.seeking)return
+  group=start[mode].filter(t=>t<=v.currentTime+.001).length-1;mark(jump,group)
+})
+v.addEventListener('error',()=>document.getElementById('oops').hidden=false)
+jump.forEach((b,i)=>b.onclick=()=>choose(i))
+tabs.forEach((b,i)=>b.onclick=()=>{
+ if(mode===i)return
+ const keep=group
+ mode=i;mark(tabs,i);v.pause()
+ v.classList.toggle('paired',!!mode)
+ v.poster=i?'paired.jpg':'start.jpg'
+ v.setAttribute('aria-label',b.textContent)
+ document.getElementById('runtime').textContent=i?'每组 12 秒 · 共 48 秒':'每版 12 秒 · 共 2 分钟'
+ document.getElementById('oops').hidden=true
+ document.getElementById('raw').href=v.src=i?'Compare.mp4':'Blind.mp4'
+ v.load();choose(keep)
+})
+</script>
+</html>
