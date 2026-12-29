@@ -1,4 +1,4 @@
-const APP_CACHE = 'prismpack-2-app-v255-signal';
+const APP_CACHE = 'prismpack-2-app-v255a-signal';
 const ASSET_CACHE = 'prism-gallery-assets-v25';
 const SET_IMG_CACHE = 'prismpack-2-set-imgs-v1';
 const BGM_CACHE = 'prismpack-2-bgm-v1';
