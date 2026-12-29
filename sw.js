@@ -1,4 +1,4 @@
-const APP_CACHE = 'prismpack-2-app-v245-swell';
+const APP_CACHE = 'prismpack-2-app-v246-impact';
 const ASSET_CACHE = 'prism-gallery-assets-v25';
 const SET_IMG_CACHE = 'prismpack-2-set-imgs-v1';
 const BGM_CACHE = 'prismpack-2-bgm-v1';
