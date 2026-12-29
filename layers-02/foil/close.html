@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a101a"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+<title>棱镜 · 正视局部</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a101a;color:#f0ede4;font:14px/1.6 system-ui,'PingFang SC',sans-serif;color-scheme:dark}
+main,header{max-width:550px;margin:0 auto;padding:0 max(15px,env(safe-area-inset-right)) 0 max(15px,env(safe-area-inset-left))}
+header{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px;position:sticky;top:0;z-index:2;background:#0a101afb;border-bottom:1px solid #333c49}
+button,a{color:inherit;font:inherit;touch-action:manipulation;cursor:pointer;text-decoration:none}
+button{background:#151e2a;border:1px solid #303f51}
+a{color:#efcf97;min-height:38px;display:inline-flex;align-items:center}
+h1{font:600 20px/1.2 Georgia,'Songti SC',serif;color:#f5d9a9;letter-spacing:1px}
+header div,section div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header button{flex:1;border-radius:9px;height:43px;font-weight:550}
+button[aria-pressed=true]{background:#efdbb9;color:#151619;border-color:#efdbb9}
+p{color:#b2c2d6;font-size:13px;line-height:1.8;margin:13px 0 10px}
+section{scroll-margin-top:135px;margin-bottom:19px}
+section div{margin:5px auto}
+h2{font-size:15px;font-weight:500;margin:0;line-height:1.55}h2 b{color:#abbbca;font-weight:400;font-size:12px;padding-right:10px}
+section a{font-size:13px}
+section button:focus-visible{outline:2px solid #edcc94;outline-offset:3px}
+section button{-webkit-tap-highlight-color:transparent;display:block;width:100%;padding:0;border:0;position:relative;border-radius:6px;overflow:hidden;background:#16212c}
+img{display:block;width:100%;height:auto;aspect-ratio:438/249}
+img+img{position:absolute;inset:0;opacity:0}body.trial img+img{opacity:1}
+footer{margin:26px auto;padding:12px 0 max(30px,env(safe-area-inset-bottom));border-top:1px solid #303c4b;color:#94a6be}
+</style></head>
+<body class="trial">
+<header><div><h1>棱镜　正视局部</h1><a href="./">转动实卡 ↗</a></div>
+<div><button id="old" aria-pressed="false">原版</button><button id="new" aria-pressed="true">试验版</button></div></header>
+<main><p>轻点图片，六张同时切换。可以双指放大看细节。每张都取自同一印次正视的第 1.17 秒。</p>
+<div id="gallery"></div>
+<footer><p>截图来自 Chromium 模拟的 390 × 844 竖屏，像素比 2。这里直接取画布局部，保留原始 PNG。要看亮片跟手的变化，请进整卡页。</p><a href="../">返回四层审看 ↗</a></footer>
+</main>
+<script>
+const cards=[[92,'苦花'],[97,'血月'],[90,'全知'],[86,'地税'],[91,'Rhystic Study'],[101,'Doubling Season']]
+const $=s=>document.getElementById(s)
+const q=new URLSearchParams(location.search)
+const start=cards.findIndex(([id])=>id===Number(q.get('c')))
+if(start>0)cards.unshift(cards.splice(start,1)[0])
+let trial=q.get('mode')!=='old'
+for(const [id,title] of cards){
+ const section=document.createElement('section')
+ section.innerHTML='<div><h2><b>WOT · '+id+'</b>'+title+'</h2><a href="./?c='+id+'&amp;n=70">看整卡 ↗</a></div><button aria-label="切换 '+title+' 的彩屑版本"><img width="438" height="249" alt="原版局部" src="detail/'+id+'-70-old.png"><img width="438" height="249" alt="试验版局部" src="detail/'+id+'-70-new.png"></button>'
+ $('gallery').append(section)
+ section.querySelector('button').onclick=()=>switchTo(!trial)
+}
+function switchTo(t){
+ trial=t
+ document.body.classList.toggle('trial',t)
+ $('new').setAttribute('aria-pressed',String(t))
+ $('old').setAttribute('aria-pressed',String(!t))
+ document.querySelector('header a').href='./?c='+cards[0][0]+'&mode='+(t?'new':'old')
+ document.querySelectorAll('section a').forEach((link,i)=>link.href='./?c='+cards[i][0]+'&n=70&mode='+(t?'new':'old'))
+}
+$('new').onclick=()=>switchTo(true)
+$('old').onclick=()=>switchTo(false)
+switchTo(trial)
+</script></body></html>
