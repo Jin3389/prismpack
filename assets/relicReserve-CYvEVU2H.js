@@ -1,0 +1,74 @@
+import{r as t}from"./relicAlloy-kK_65ghl.js";import"./optics-CgmjAFoE.js";import"./particles-DPyuo4lO.js";import"./clock-DEk_NfTe.js";import"./optics-Do5rthWM.js";import"./ink-CA2BgJmN.js";const i=`
+ ${t}
+ vec3 renderScene(vec2 uv){
+   Spell s=readSpell(5.34);
+   float t=s.t;
+   vec2 p=vec2((uv.x-.5)*uAspect,uv.y);
+   float y=p.y,x=p.x,d=abs(x);
+   vec3 tint=alloyTint(vec3(1.27,.503,.103));
+   float med=response()==1.?1.:0.;
+   float seal=response()==2.?1.:0.;
+   float at=.79+.376*s.full;
+   float settle=smoothstep(at+.24,at+1.31,t);
+   float pressure=smoothstep(.08,at-.06,t)*(1.-.76*settle);
+   float energy=beat(s,at,.15,.81);
+   float discharge=beat(s,at+.39,.16,.88)*s.high;
+   float relay=sat((.85-y)*1.26);
+   float lift=beat(s,at+.47*relay,.147,.67);
+   float ready=smoothstep(at-.23,at+.09,t);
+   float spark=.58+.38*sin(2.02*t-11.*relay+.75*(smoothstep(-.06,.06,x)*2.-1.));
+   float rest=(.112+.11*s.high+.18*spark)*ready;
+   vec2 flow=vec2(x,y+.025*t);
+   vec4 cloud=inkCloud(flow*vec2(6.6,5.1));
+   float path=(.045+.81*relay*(1.-relay))*min(1.,2.1*uAspect);
+   float trail=d-path+.029*(cloud.z-.52);
+   vec4 fire=inkCloud(vec2(trail*31.+3.*smoothstep(-.1,.1,x),y*13.+2.16*t));
+   float current=ridge(trail,.047+.037*cloud.z)*(.12+.69*cloud.g)*(.39+.61*fire.x)*s.full;
+   vec3 c=vec3(.011,.014,.024)+silver*.094*cloud.z*cloud.x;
+   c+=tint*current*(rest+.81*lift+.39*discharge);
+   c+=mix(tint,pearl,.31)*lift*ridge(trail+.044*(fire.g-.5),.009)*(.04+.39*cloud.y)*s.full;
+   c+=tint*ridge(trail+.059*(fire.z-.5),.025)*smoothstep(.42,.93,fire.b+fire.r*.21)*s.high*lift;
+   float crown=.891-.91*x*x;
+   float r=y-crown;
+   float bridge=energy*(.46+.41*s.full-.23*med)+.43*discharge;
+   float gate=.001+.006*pressure+(.012+.018*s.full)*bridge+.008*ready;
+   gate*=.54+.56*ridge(x,.143);
+   if(y>.66){
+     float h=abs(r)-gate;
+     float cut=ridge(h,.0043);
+     float inset=ridge(h-.013,.0028);
+     float ridge1=ridge(h-.038,.005);
+     float shift=.47+.29*sin(1.25*t);
+     float v=sign(r);
+     float pull=(.21-.211*pressure)*v;
+     float strikeAt=at+.87*d;
+     float hot=beat(s,strikeAt,.17,.62)+.42*discharge;
+     float n=sin(x*10.+.71*v+v*h*18.+shift)+.64*cut-.39*inset-.48*ridge1;
+     vec3 plate=alloy(vec2(x+pull,h),n,cos(x*11.),tint,hot+.27*pressure,t);
+     float track=ridge(h-.024,.0017);
+     plate*=.86-.42*ridge(h-.032,.008);
+     plate+=brass*(.32*track+.09*inset+.19*cut);
+     plate+=tint*(track*hot+ridge1*(.11+.22*hot));
+     float upper=dFall(.089,.163,abs(r))*smoothstep(.66,.789,y);
+     c=mix(c,plate,upper*smoothstep(-.001,.002,h)*(.37+.51*s.full));
+     float centre=pressure*ridge(x,.083)+.83*hot+.47*rest;
+     float narrow=ridge(r,gate*.68+.002);
+     float flick=dTap(vec2(x*36.+t*.71,r*50.-1.12*t)).b;
+     c+=tint*(narrow*(.18+.29*flick)+cut*.34+ridge(r,.048)*.13)*centre;
+     c+=pearl*(.28*narrow+.45*cut)*hot;
+     c+=pearl*glint(vec2(x,r)*vec2(.62,1.4),.056)*energy;
+     float chase=.172-.181*pressure+.253*ready;
+     c+=pearl*glint(vec2(d-chase,r-gate*v),.015)*(.23+.74*pressure)*(.34+seal);
+   }
+   float bed=ridge(y-.141,.084);
+   c+=bed*tint*ridge(d,.163)*(rest+.26*lift+.51*discharge)*s.full;
+   c+=pearl*glint(vec2(x,y-.151)*vec2(.49,1.7),.037)*discharge;
+   float push=beat(s,at+.46,.16,.83)*s.high;
+   float release=1.-exp2(-max(.0,t-at-.28)*2.46);
+   float haze=ridge(y-.16+.045*release-.89*x*x+.04*(fire.r-.5),.031);
+   c+=mix(tint,pearl,.31)*haze*(.19+.52*fire.z)*push;
+   vec2 q=vec2(d-.018*sin(t*1.22+y*24.),y+.177*t);
+   c+=motes(q*18.,2.29,.48,t*2.83)*mix(tint,pearl,.32)*current*(lift+.7*rest);
+   return c+ash(p,t,tint,(.21+energy)*cloud.x);
+ }
+`;export{i as relicReserve};
