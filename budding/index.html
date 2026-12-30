@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071318">
+<title>复生 · 叶芽对照</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--sea:#091a20;--warm:#f6ebce;--jade:#a9edc7;--rule:1px solid #e1f2e122}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#040b11;color:var(--warm);margin:0;font:14px system-ui,"PingFang SC",sans-serif;overflow:hidden}
+main{position:relative;width:min(100vw,60dvh);margin:auto;height:100vh;height:100dvh;isolation:isolate;overflow:hidden}
+canvas{display:block;touch-action:none;width:100%;height:100%;cursor:grab}
+button,select{border:0;background:none;font:inherit;color:inherit;line-height:1.2;cursor:pointer;white-space:nowrap;outline-offset:2px;touch-action:manipulation;padding:0}
+button{min-height:34px}
+button[aria-pressed=true]{color:var(--jade);background:linear-gradient(0deg,#86e6b220,transparent);box-shadow:inset 0 -2px var(--jade)}
+header,footer{position:absolute;left:0;right:0}
+header{top:0;padding:max(env(safe-area-inset-top),10px) 58px 14px 14px;background:linear-gradient(#031316de,transparent)}
+header div{border:var(--rule);display:flex;max-width:355px;background:#061617d9;border-radius:9px;overflow:hidden;align-items:center}
+#cards{font:600 16px Georgia,serif;min-width:0;flex:1;height:36px;padding-inline:8px;text-overflow:ellipsis}
+option{background:#07191d}
+#stock{font-size:11px;color:#ccdbce;padding:0 10px;flex:none}
+#focus{position:absolute;right:12px;top:max(env(safe-area-inset-top),10px);color:#d8eae1;background:#061617c9;border:var(--rule);height:37px;padding:0 8px;border-radius:9px;font-size:12px}
+footer{padding:19px 12px max(env(safe-area-inset-bottom),8px);background:linear-gradient(transparent,#061419f7 32%,#071317 100%)}
+.timing,.group,.row,.bar{display:flex;align-items:center}
+.row{justify-content:space-between;gap:7px}
+.group{flex:1;overflow:hidden;border:var(--rule);border-radius:9px;background:#051518e8}
+.group button{flex:1;min-width:0;font-size:13px}
+#zoom{flex:1.1}
+#zoom button{font-size:12px}
+#steps{margin:6px 0 0;background:#081a1ed1;border:var(--rule);border-radius:9px}
+#steps button{font-size:14px;min-height:37px;letter-spacing:.05em}
+#steps button+button{border-left:var(--rule)}
+.timing{gap:8px;font-variant-numeric:tabular-nums;color:#dfe6d7;font-size:13px}
+.timing button{min-width:35px}
+#bud{color:var(--jade);font-weight:600}
+#bud:disabled{opacity:.28}
+@media(max-width:355px){.timing{gap:4px}#steps button{letter-spacing:0;font-size:13px}}
+#speed{font-size:15px;color:var(--jade);font-family:Georgia,serif}
+#time{color:#b1cbc4;width:42px;text-align:right;font-size:12px}
+#seek{flex:1;min-width:0;height:28px;cursor:ew-resize;accent-color:#a8e7c8;touch-action:none;appearance:none;background:linear-gradient(to right,var(--jade) var(--done,0%),#92bebc50 var(--done,0%)) center/100% 3px no-repeat}
+#seek::-webkit-slider-thumb{appearance:none;height:14px;width:14px;border-radius:50%;background:var(--jade);border:1px solid #fff}
+.clean header,.clean footer{display:none}.clean #focus{opacity:.65}
+#load{position:absolute;top:45%;left:50%;transform:translateX(-50%);background:#05141bd9;border:var(--rule);border-radius:12px;color:var(--jade);padding:16px 26px;white-space:nowrap;box-shadow:0 5px 32px #04131a45}
+#load:empty{display:none}
+@media(max-height:695px){footer{padding-top:8px}.group button,#steps button{min-height:30px}}
+</style>
+</head>
+<body><main>
+<canvas aria-label="实卡与复生演出，放大后可拖动画面"></canvas>
+<header><div><select id="cards" aria-label="切换实卡"></select><span id="stock"></span></div></header>
+<button id="focus">净看</button>
+<footer>
+<div class="row">
+<div id="tiers" class="group" aria-label="演出级别"><button>T1</button><button>T2</button><button>T3</button><button>T4</button></div>
+<div id="zoom" class="group" aria-label="五倍观察"><button data-zoom="1">左侧</button><button data-zoom="0">全景</button><button data-zoom="2">右侧</button></div>
+</div>
+<div class="group" id="steps" aria-label="同帧切换"><button data-study="0">原版</button><button data-study="1">加纹理</button><button data-study="2">改叶基</button><button data-study="3">叶芽展开</button></div>
+<div class="timing"><button id="bud" aria-label="慢放出芽局部">看芽</button><button id="play">暂停</button><input type="range" id="seek" min="0" max="480" value="0" aria-label="逐帧查看"><span id="time">0.00 s</span><button id="speed" aria-label="切换速度">1×</button><button id="again">重播</button></div>
+</footer>
+<div id="load">正在准备复生对照</div>
+</main>
+<script>window.rows=[{"card":{"id":"mtg:2X2:258:en::","serial":"2x2-258","name":"Muldrotha, the Gravetide","subtitle":"MTG · 蓝黑绿多色法力 · 生物 · {3}{B}{G}{U} · Mythic","releaseYear":2022,"artist":"Jason Rainville","rarity":"T4","variantType":"stellar_cosmos","artUrl":"./assets/sets/mtg-2x2/art/258-8392e6a6802f.webp","thumbUrl":"./assets/sets/mtg-2x2/thumbs/258-8392e6a6802f.webp","flavorText":"\"My child grew from rot and ruin, yet she bloomed.\" —Multani","sourceRarity":"mythic","language":"en","printStyle":"legendary|black","printings":["nonfoil","foil"],"edition":"foil","editionLabel":"传统闪","manaFinish":"foil"},"cardSpec":{"aspectRatio":0.716,"cornerRadiusRatio":0.056,"thickness":0.018,"orientation":"portrait","backMode":"shared"},"foilProfile":"mtg_alpha","setId":"mtg-2x2","plan":{"element":"pilot_ubg","hint":"Muldrotha, the Gravetide · MTG · 蓝黑绿多色法力 · 生物 · {3}{B}{G}{U} · Mythic [triad:1,9,4374614]","reason":"field","scan":false,"key":"mtg:2X2:258:en::"},"title":"Muldrotha","finish":"传统闪","image":"https://prismpack-cards-1558120826.cos.ap-guangzhou.myqcloud.com/assets/sets/mtg-2x2/art/258-8392e6a6802f.webp"},{"card":{"id":"tdm-183","setId":"mtg-tdm","number":"TDM-183","serial":"TDM-183","name":"Fangkeeper's Familiar","subtitle":"MTG · 蓝黑绿多色法力 · 生物 · {1}{B}{G}{U} · Rare","rarity":"T3","variantType":"brass_etched","artUrl":"./assets/sets/mtg-tdm/tdm-183.webp","thumbUrl":"./assets/sets/mtg-tdm/thumbs/tdm-183.webp","artist":"David Szabo","releaseYear":2025,"flavor":"Flash When this creature enters, choose one — • You gain 3 life and surveil 3. (Look at the top three cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.) • Destroy target enchantment. • Counter target creature spell.","flavorText":"Flash When this creature enters, choose one — • You gain 3 life and surveil 3. (Look at the top three cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.) • Destroy target enchantment. • Counter target creature spell.","language":"en","printings":["nonfoil","foil"],"printStyle":"black","edition":"foil","editionLabel":"传统闪","manaFinish":"foil"},"cardSpec":{"aspectRatio":0.716,"cornerRadiusRatio":0.056,"thickness":0.018,"orientation":"portrait","backMode":"shared"},"foilProfile":"mtg_alpha","setId":"mtg-tdm","plan":{"element":"pilot_ubg","hint":"Fangkeeper's Familiar · MTG · 蓝黑绿多色法力 · 生物 · {1}{B}{G}{U} · Rare [triad:1,0,5684129]","reason":"field","scan":false,"key":"tdm-183"},"title":"Fangkeeper's Familiar","finish":"传统闪","image":"https://prismpack-cards-1558120826.cos.ap-guangzhou.myqcloud.com/assets/sets/mtg-tdm/tdm-183.webp"},{"card":{"id":"tdm-176","setId":"mtg-tdm","number":"TDM-176","serial":"TDM-176","name":"死中生机 · Death Begets Life","subtitle":"MTG · 蓝黑绿多色法力 · 法术 · {5}{B}{G}{U} · Mythic","rarity":"T4","variantType":"stellar_cosmos","artUrl":"./assets/sets/mtg-tdm/tdm-176.webp","thumbUrl":"./assets/sets/mtg-tdm/thumbs/tdm-176.webp","artist":"Justin Hernandez & Alexis Hernandez","releaseYear":2025,"flavor":"\"You need not mourn. Their life essence has returned to the earth, where it will eventually bloom into a new form.\" —Kotis, the Fangkeeper","flavorText":"\"You need not mourn. Their life essence has returned to the earth, where it will eventually bloom into a new form.\" —Kotis, the Fangkeeper","language":"en","printings":["nonfoil","foil"],"printStyle":"black","edition":"foil","editionLabel":"传统闪","manaFinish":"foil"},"cardSpec":{"aspectRatio":0.716,"cornerRadiusRatio":0.056,"thickness":0.018,"orientation":"portrait","backMode":"shared"},"foilProfile":"mtg_alpha","setId":"mtg-tdm","plan":{"element":"pilot_ubg","hint":"死中生机 · Death Begets Life · MTG · 蓝黑绿多色法力 · 法术 · {5}{B}{G}{U} · Mythic [triad:1,2,3123090]","reason":"field","scan":false,"key":"tdm-176"},"title":"Death Begets Life","finish":"传统闪","image":"https://prismpack-cards-1558120826.cos.ap-guangzhou.myqcloud.com/assets/sets/mtg-tdm/tdm-176.webp"},{"card":{"id":"blb-215","setId":"mtg-blb","number":"BLB-215","serial":"BLB-215","name":"灾厄占卜师格拉布 · Glarb, Calamity's Augur","subtitle":"MTG · 蓝黑绿多色法力 · 生物 · {B}{G}{U} · Mythic","rarity":"T4","variantType":"stellar_cosmos","artUrl":"./assets/sets/mtg-blb/blb-215.webp","thumbUrl":"./assets/sets/mtg-blb/thumbs/blb-215.webp","artist":"Bram Sels","releaseYear":2024,"flavor":"Deathtouch You may look at the top card of your library any time. You may play lands and cast spells with mana value 4 or greater from the top of your library. {T}: Surveil 2.","flavorText":"Deathtouch You may look at the top card of your library any time. You may play lands and cast spells with mana value 4 or greater from the top of your library. {T}: Surveil 2.","sourceRarity":"mythic","language":"en","printStyle":"legendary|black","printings":["nonfoil","foil"],"edition":"foil","editionLabel":"传统闪","manaFinish":"foil"},"cardSpec":{"aspectRatio":0.716,"cornerRadiusRatio":0.056,"thickness":0.018,"orientation":"portrait","backMode":"shared"},"foilProfile":"mtg_alpha","setId":"mtg-blb","plan":{"element":"pilot_ubg","hint":"灾厄占卜师格拉布 · Glarb, Calamity's Augur · MTG · 蓝黑绿多色法力 · 生物 · {B}{G}{U} · Mythic [triad:1,6,254637]","reason":"field","scan":false,"key":"blb-215"},"title":"Glarb","finish":"传统闪","image":"https://prismpack-cards-1558120826.cos.ap-guangzhou.myqcloud.com/assets/sets/mtg-blb/blb-215.webp"}]</script>
+<script src="canopy-f69ac7d18f46.js"></script>
+</body></html>
