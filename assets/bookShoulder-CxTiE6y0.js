@@ -1,0 +1,1 @@
+import{A as e,H as f,i as u}from"./Museum-BPfblZbb.js";function x(t,c,a){const r=a.width/a.height;if(r>=.58||t>=.56)return .68;const n=u(t,r),o=Math.tan(c*Math.PI/360),i=n-e-a.depth*.5-.0046,s=.25*f*a.width/(i*o*t),M=.2*Math.max(2.4,(n-.57)*o*t*2.48)/((n-e+.94)*o*t),h=Math.min(.84,(s+.024)/M);return Math.max(.68,.73*h/Math.sqrt(1-h*h))}export{x as b};
