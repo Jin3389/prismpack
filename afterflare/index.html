@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c0e16">
+<title>万智牌 · 四色法力 · 缺色对照 | PrismPack</title>
+<style>
+:root{color-scheme:dark;--ink:#fff6dd;--gold:#f3d499;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:radial-gradient(ellipse at 50% 25%,#15352e 0%,#0d1616 50%,#060b0a 88%);color:var(--ink);font:14px/1.25 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+main{width:min(100vw,55.7vh);height:100vh;width:min(100vw,55.7dvh);height:100dvh;overflow:hidden;position:relative;margin:auto;box-shadow:0 0 80px #0007;isolation:isolate}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+button{font:inherit;appearance:none;border:none;background:none;color:inherit;cursor:pointer;min-height:40px;padding:0;display:inline-flex;gap:6px;align-items:center;justify-content:center;touch-action:manipulation;white-space:nowrap}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+button:active{color:white;filter:brightness(1.26)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header,footer{position:absolute;left:0;right:0;pointer-events:none;transition:opacity .18s}
+header{top:0;display:flex;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 30px;background:linear-gradient(#0708149c,transparent);text-shadow:0 1px 6px #120910ac}
+header>div{flex:auto}
+h1{font:600 18px/1.25 "Songti SC","STSong",serif;letter-spacing:.11em;margin:0 0 3px}
+small{font:11px/1.2 Georgia,"Songti SC",serif;letter-spacing:.11em;color:#f3dfb6}
+header button{pointer-events:auto;min-width:39px;color:#fff9ef;filter:drop-shadow(0 1px 3px #211529)}
+#hide{font-size:13px}
+h1{display:flex;align-items:center;gap:11px;margin:-6px 0 -4px}
+h1 i{display:block;transform:rotate(45deg);height:4px;width:4px;background:#efd394aa}
+h1 button{letter-spacing:.08em;font-size:clamp(15px,4.35vw,19px);opacity:.74}
+h1 button[aria-pressed=true]{opacity:1;text-shadow:0 0 10px #fdad4f73}
+header button[aria-pressed=true]{color:#ffdf9c}
+footer{bottom:0;background:linear-gradient(transparent,#0e0e16c7 44%,#080912f7 100%);padding:31px 15px calc(10px + var(--safe))}
+nav,section{max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:auto}
+nav{border-top:1px solid #f2dfb73b;padding-top:5px}
+nav>div{display:flex;align-items:center}
+#versions{flex:1.14}
+#tiers{flex:1.54;position:relative}
+#tiers:before{content:'';position:absolute;left:-5px;width:1px;height:17px;background:#f7ddaa4a}
+nav button{flex:1;position:relative;color:#e6ddcfb5;letter-spacing:.04em}
+#tiers button{font:16px/1 Georgia,serif}
+nav button[aria-pressed=true]{color:var(--gold);text-shadow:0 0 12px #ffa94477}
+nav button[aria-pressed=true]:after{content:'';width:5px;height:5px;transform:rotate(45deg);background:var(--gold);position:absolute;bottom:0}
+section{gap:9px;font-size:12px}
+section button{width:34px}
+#speed{font:14px/1 Georgia,serif}
+#time{font:12px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#f8e8ca}
+input{min-width:30px;width:0;flex:1;height:34px;appearance:none;-webkit-appearance:none;margin:0;background:linear-gradient(90deg,var(--gold) var(--done,0%),#fff5 var(--done,0%)) center/100% 2px no-repeat;cursor:pointer;touch-action:none}
+input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#ffe6b5;box-shadow:0 0 7px #ffc67995}
+input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;border:0;background:#ffe6b5}
+#play[aria-label=暂停] .resume,#play[aria-label=继续] .stop,#hide[aria-pressed=false] .slash{display:none}
+.clean footer,.clean header>:not(#focus){opacity:0;visibility:hidden;pointer-events:none}
+.clean header{background:none}
+.clean #focus{opacity:.4}
+#load{position:absolute;top:47%;width:100%;font-size:13px;letter-spacing:.1em;text-shadow:0 1px 6px #000}
+#load:empty{display:none}
+#help{position:absolute;bottom:calc(100% - 27px);width:100%;left:0;text-align:center;text-shadow:0 1px 5px #000,0 0 8px #000;font-size:12px;letter-spacing:.08em;color:#fff2d9;opacity:0}
+.on #help{animation:hint 5s both}
+@keyframes hint{0%,58%{opacity:0}65%,89%{opacity:1}100%{opacity:0}}
+@media(max-height:690px){header{padding:7px 12px 18px}footer{padding:17px 10px calc(5px + var(--safe))}#help{display:none}nav{padding-top:2px}button{min-height:36px}}
+[hidden]{display:none!important}
+h1{gap:clamp(7px,2.3vw,13px);margin:-6px 0 -5px}
+h1 button{min-width:0;letter-spacing:.025em;font-size:clamp(14px,4vw,17px);text-shadow:0 1px 4px #050512;opacity:.79}
+header{gap:6px;padding-inline:12px}
+h1 button[aria-pressed=true]{color:#ffe3a1;text-shadow:0 1px 3px #100b09,0 0 11px #fdb95169}
+#versions{flex:1.17}
+
+#tiers{flex:1.43}
+@media(max-width:355px),(max-height:630px){
+ header{padding-inline:8px;gap:2px}h1{gap:7px}h1 button{font-size:14px}
+ #hide span{display:none}header #hide,header #focus{min-width:32px}
+}
+
+header{align-items:flex-start;gap:2px}
+.selector{min-width:0;pointer-events:auto}
+h1{width:100%;gap:8px;margin:0}
+h1 label{position:relative;display:flex;align-items:center;min-width:0}
+h1 label:first-child{flex:none;border-bottom:1px solid #ecc77c73}
+h1 label:last-child{flex:1}
+h1 label:first-child select{width:3.6em;color:#ffdf9c}
+h1 label::after{content:"";position:absolute;width:5px;height:5px;border:solid #ffe0ab;border-width:0 1px 1px 0;transform:rotate(45deg);right:4px;top:41%;pointer-events:none}
+select{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;color:#fff9ec;text-shadow:0 1px 5px #000;font:600 clamp(14px,4.1vw,17px)/1.2 "Songti SC",Georgia,serif;min-width:0;width:100%;padding:0 15px 0 0;height:37px;text-overflow:ellipsis;overflow:hidden}
+option{background:#152233;color:#fff9eb}
+#credit{display:block;font:11.5px Georgia,serif;letter-spacing:.03em;color:#f8dba3;text-overflow:ellipsis;overflow:hidden;max-width:100%}
+#credit:disabled{cursor:default;color:#fff4d9;opacity:1}
+#credit:enabled{text-decoration:underline dotted;text-underline-offset:3px}
+#next{min-width:37px}
+#hide,#hide svg{flex-shrink:0}
+#credit{min-height:31px;margin-top:-3px}
+@media(max-width:365px){#hide span{display:none}header button{min-width:32px}}
+#load:not(:empty){background:linear-gradient(90deg,transparent,#0c1c1ada,transparent)}
+#load{pointer-events:none}
+#load.retry{pointer-events:auto}
+header{background:linear-gradient(#03100ecb,transparent)}
+@media(max-width:335px),(max-height:615px){#credit{font-size:10px;letter-spacing:0}}
+.label,.reference #versions button{display:none}.reference .label{display:block;align-self:center;flex:1;text-align:center;font-size:13px;color:#dfc999}
+#versions{flex:2.46}#versions button[hidden]{display:none}#tiers{flex:4}
+h1 label:first-child select{width:3.95em}
+body{background:radial-gradient(ellipse at 50% 25%,#143145,#0a101d 50%,#06060a 88%)}
+header{background:linear-gradient(#080913dd,#080913a1 42%,transparent)}
+nav{gap:7px}#versions button{font-size:clamp(12px,3.45vw,15px);letter-spacing:0}
+#tiers:before{left:-4px}#tiers button{font-size:clamp(13px,3.9vw,16px)}
+footer{background:linear-gradient(transparent,#0809140a 9%,#0909123d 20%,#0e0e16a8 39%,#0e0e16d4 53%,#080912f7 100%)}
+@media(max-width:350px),(max-height:615px){footer{padding-inline:6px}}
+@media(max-width:360px),(max-height:650px){h1{gap:5px}#credit{font-size:10px;letter-spacing:0}#hide span{display:none}}
+</style>
+</head>
+<body>
+<main>
+<canvas aria-label="四色法力，左右滑动移卡，长按拖动赏闪"></canvas>
+<header>
+<div class="selector"><h1><label><select disabled id="range" aria-label="演出分组"></select></label><label><select disabled id="library" aria-label="实卡印次"></select></label></h1><button id="credit" disabled aria-label="恢复原生档位"></button></div>
+<button id="next" hidden aria-label="下一印次"><svg viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></button>
+<button id="hide" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="m9 12 3-4 3 4-3 4Z"/><path class="slash" d="M2 2 22 22"/></svg><span>隐卡</span></button>
+<button id="focus" aria-label="隐藏控件" title="净看"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</header>
+<footer>
+<div id="help">左右滑动移卡　·　长按拖动赏闪</div>
+<section aria-label="演出回放">
+<button id="play" aria-label="暂停"><svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none;fill:currentColor"><path class="stop" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="resume" d="M6 3v18l14-9Z"/></svg></button>
+<input id="seek" type="range" min="0" max="720" value="0" step="1" aria-label="逐帧查看开场和呼吸">
+<span id="time">0.00 s</span>
+<button id="speed" aria-label="播放速度">1×</button>
+<button id="again" aria-label="重播" title="重播"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.3 8M3 4v6h6"/></svg></button>
+</section>
+<nav aria-label="法力对照">
+<div id="versions"><span id="alternate" class="label"></span><button data-study="1" aria-pressed="true">新版</button><button data-study="0" aria-pressed="false">V328</button></div>
+<div id="tiers"><button>T1</button><button>T2</button><button>T3</button><button aria-pressed="true">T4</button></div>
+</nav>
+</footer>
+<button id="load" aria-live="polite">正在准备卡面</button>
+</main>
+<script>window.ledger="eNrtmm1v00YcwL9KdK+dJn5I4vjdkDZAotJUiqapqtDZvsRW7XN2PpeFpBLaxOOYOgSMFbRBEUjAi0nbGIWWB2mfpU7SbzGd7aQmz6VJKMJvIDlfbefu///59z/fUg2sAIXngAaJDpQaMHWgAJuWlVOLC0peEhWEFQVwwEXEhBZQgEVJOi+JgAMY2ggo4AsCyw7BXIoaKHUGmxQR1t9TqUkt1mF+8Xjqv61Uc+NN6+bvze2HzZ13/qO7rat/N/657V+7Fxy7db959Sn7VFtYqx1fq32zVjuzxr7PV6lhauzT3s0XzT9vZfyft1pvnvt/3W4+2m5sXsp0PgEOEGQh6KJvESRAEbKCyAECiUmrQAGLEuDAKiQmxHSxWmE35lJkWZCc1RzXdlzAAUjoGcJ+5FwGui6ibib4x6bltEVJBhKayUtiGsoSQrKm8gUkzJ1DaoX9XscjGlpoX80ObhtwwIK47MEyuxzCgAMVYmJ6mlaDkXEN55wGXVS3UBlhHZJq3TWtVURKjmnVXY04llX3sLmKiItcFVUdrNdVx3EpIiUP11ULaivB7y4hgrCGTrLZO7W4kOaLQvtiJi67QFkC2MHstIADwX/LHEC6SU0HAwVEB6KGU1BFbBTCEd+78wxwwIYYfmVi0zXa3dfCoDldQRoLHOhWkEYXIDUdoGTnCnyeA5pDMCILUDc9t3Mkm8tzgI3OCkauG7TwMgccYiJMYXRDFYdQAk0KOKBCbWXe0cPxggTp7MrsDr4mTskMxtGm5bPQqhgwCFR6MophNmlsFCyI2R0iC9kIU3Z203LoWc3BJctjwwY4YJjBkT7BHEThbEI4tVRxrKqS5bKcwOcLRZFfBhxYQdUBOamxH1aClotYDEA3nEsTWeEYtacrPo+mHQajQWnFVTKZCjFduwK1lTSbTDfN53IyL2RlIT+nOe4crKTLHsTl84bjzdnV7zTL8fQ5zbEPnCAE4hWgZNe4gDhCH+LMnxAVSc73EMc2xLQk5/eJc4ygKuRSX1IDEdOzU6cNWBkKnb2dG83th4NnrPn4D3/jSTB3wazVjq3VFrrmrnX3gn9lJxzEbs5Ik+OMbYjBMEpyPl1AglqCklDKodyhOLOPFxOvIkKRXkdUM9AYMJk/IaYFudgNk/DPwfInAAHbEA8Igf7x1cOBiUZVagl9TwnU6HIMArmimJeL2fch0J0mY0IgHr9Tg8Co6A0hwEcQGKQdBYk/39c72IGPIB4bv+xdXm++/tVf38r469f9N09bG6/27jzLNP7dalx77L/+oXlrJ+NffOLfext9adx50Ni8FH6ZjZiwsUkL2Vy2mJMKxSJfmBAxYoQI58I8j/R6JWis646nWohAE6vOuR5TKXmWdRYSWlcdoiNisUzvJysFie/mS6goiWLMPFjHUZD38nNM/Pjr18P7mIWDDMyFkD/CIAkxxLRYEPo+P7Bnq4hED8R2pwhN+00RmXZfbexdvuFv3vBfXvFf/ti6/XZ3+y6bnQFPlqX4DCwfQmQGP2i6gTRBXYmGrTPGvXI0KWlpp+x72hJnyyELnt3XD5o79z/hgufgrnO4UD2wE40XoGPK0H66jgmh+PxO1YG6UyLAjjhCe+Rssa/1yNni7KWn8eK6f+0Je27s16mzlxo5W0xDyOdzqqQWcjo/8dUWj5RRsNgybJVluL2IfCGxlxlF3Th2Ek+jMbnQuews5GRQTIeQkAZAgoEgXNTrnb+Om+yv/HUAst8UAaS5c3/35YXWhYt7v71r/HS19XyTDfwssAImy4doRAZph3ho7ehBQrRA8rlLxsGhMXbMTQolQzARS6SjZA39IjoAQm5IsRIuzI0oVtqdYsVK2PRhxcrEq5MpVCOCXJxeNZJgYFa1xoSKi7GLiShTjmIxEY/oAAv5IZ4QGukIT2h3inlC2HRQT0gtdb3PWp5KQdJ1kSnIhBhbJ5q4THSKj3ELjcQypmcZPRE7wRKm69SjVCRKw6OoImL3umlhCHMkURrNnHanGHPCpoMzZ9wV00PUotNZMW2PriRK06NNZ8U0Rpde8CS0mQ1thi+ZTiZCR3EmSr2jyJl4JgSckYdwJnxXOIIz7U4xzoRNH8CZ2FuzKXEmdoUpcKYg8dPjTPQaeIjT9H8HnOBmmriJh+wkcRM77yjcRBl4FHETT4gAN8UIN2KyCzbZBZvsgk12wU5/FywHXAqxfhIDhRIPDQFQsik22RSbbIr9HDbF9meClEhJIiWJlCRS8rGkREqkJJGSREoSKYkxIZdISSIliZQkUvKxpCSXSEkiJYmUJFISMGH5fwDNgmc="</script>
+<script type="module" src="afterflare-H5EVFEOS.js" onerror="document.getElementById('load').textContent='载入失败，轻触重试';document.getElementById('load').onclick=()=>location.reload()"></script>
+</body>
+</html>
